@@ -303,6 +303,10 @@ html{scroll-padding-top:calc(var(--lh) + 24px)}
 .drf{margin-top:auto;padding:18px 22px calc(20px + env(safe-area-inset-bottom,0px));border-top:1px solid rgba(232,209,154,.2);color:var(--beige);font-size:.82rem;line-height:1.55}
 .drf b{display:block;color:var(--gold);font:600 .9rem var(--serif);margin-bottom:2px}
 .drf b:not(:first-child){margin-top:10px}
+.hrs{display:flex;flex-direction:column;gap:5px;margin-top:4px;font-size:.88rem;color:var(--beige)}
+.hrs div{display:flex;justify-content:space-between;gap:16px}
+.hrs .hoje{color:var(--ivory);font-weight:700}
+.drf .hrs{font-size:.82rem}
 }
 /* Tipografia unificada na Jost, no mesmo estilo do menu (Destaques / Cardápio) */
 body{font-size:16px;letter-spacing:.03em}
@@ -341,7 +345,13 @@ button,input,textarea{letter-spacing:inherit}
 
 <script>
 // Edite aqui o cardápio, endereço e WhatsApp (DDI + DDD + número)
-var WHATS="5581982241618",ENDERECO="R. João S Santos, 170 – Santa Cecília, PB, 58463-000",HORARIO="Todos os dias, das 9h às 22h20";
+var WHATS="5581982241618",ENDERECO="R. João S Santos, 170 – Santa Cecília, PB, 58463-000";
+// Horário de funcionamento por dia da semana (0 = domingo … 6 = sábado): [abre, fecha]
+var DIAS=["Domingo","Segunda-feira","Terça-feira","Quarta-feira","Quinta-feira","Sexta-feira","Sábado"],
+HORARIOS=[["15h","23h"],["18h","22h"],["18h","22h"],["15h","22h"],["15h","22h"],["14h","22h"],["18h","23h"]];
+function hfmt(d){return HORARIOS[d][0]+" às "+HORARIOS[d][1]}
+function HOJE(){return"Hoje: "+hfmt(new Date().getDay())}
+function HRS(){var t=new Date().getDay();return'<div class="hrs">'+[1,2,3,4,5,6,0].map(function(d){return'<div'+(d===t?' class="hoje"':"")+'><span>'+DIAS[d]+'</span><span>'+hfmt(d)+'</span></div>'}).join("")+"</div>"}
 var MAPS="https://maps.app.goo.gl/KRSrtuYyjVo2s1V56"; // localização no Google Maps
 var PIN='<svg class="big pin" viewBox="0 0 120 120" width="112" height="112" aria-hidden="true"><defs><linearGradient id="pg1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F6E7B8"/><stop offset=".55" stop-color="#D2B06A"/><stop offset="1" stop-color="#A98440"/></linearGradient><radialGradient id="pg2" cx=".5" cy=".4" r=".7"><stop offset="0" stop-color="#9A2829"/><stop offset="1" stop-color="#5E1415"/></radialGradient></defs><ellipse cx="60" cy="105" rx="40" ry="10" fill="none" stroke="#E8D19A" stroke-opacity=".18"/><ellipse cx="60" cy="105" rx="27" ry="7" fill="none" stroke="#E8D19A" stroke-opacity=".38"/><ellipse cx="60" cy="105" rx="13" ry="3.8" fill="#000" fill-opacity=".5"/><g class="pinfx"><path d="M60 10C39.5 10 24 25.8 24 45.5C24 70 60 103 60 103C60 103 96 70 96 45.5C96 25.8 80.5 10 60 10Z" fill="url(#pg1)" stroke="#8C6A2B" stroke-width="1.2"/><path d="M34 36C37 25 46 18 57 15.5" fill="none" stroke="#FFF8E1" stroke-opacity=".6" stroke-width="3" stroke-linecap="round"/><circle cx="60" cy="45" r="21" fill="url(#pg2)" stroke="#F6E7B8" stroke-width="2"/><g transform="translate(50.5 35.5) scale(.8)" fill="none" stroke="#E8D19A" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2"/><path d="M7 2v20"/><path d="M21 15V2a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3Zm0 0v7"/></g></g></svg>';
 // FOTOS: quando tiver as fotos reais, informe aqui "Nome do item": "caminho-ou-url-da-foto.jpg"
@@ -496,6 +506,9 @@ var CATS=[
 ["Caipivodka de Maracujá","",15,"","🍹",0,0,"Caipivodka"],
 ["Caipivodka de Kiwi","",13,"","🍹",0,0,"Caipivodka"],
 ["Caipivodka de Morango","",15,"","🍹",0,0,"Caipivodka"],
+["Coquetel","",13,"","🍹",0,0,"Caipivodka"],
+["Lagoa Azul","",13,"","🍹",0,0,"Caipivodka"],
+["Skol Beats","",13,"","🍹",0,0,"Caipivodka"],
 ["Caipirinha de Limão","",12,"","🍹",0,0,"Caipirinha"],
 ["Caipirinha de Abacaxi","",14,"","🍹",0,0,"Caipirinha"],
 ["Caipirinha de Caju","",14,"","🍹",0,0,"Caipirinha"],
@@ -611,7 +624,7 @@ function drawC(){
  var old=document.querySelector("#sheet .csc"),st=old?old.scrollTop:0,T=tots(),m=ord.mode;
  var seg=[["entrega","Entrega","40–50 min"],["retirada","Retirada","20–30 min"],["mesa","Mesa","No local"]];
  var blk=m==="entrega"?'<div class="lb">Endereço de entrega</div><textarea class="obs" data-f="addr" rows="2" placeholder="Rua, número e bairro">'+esc(ord.addr)+'</textarea><input class="obs" data-f="ref" placeholder="Ponto de referência (opcional)" value="'+esc(ord.ref)+'">'
- :m==="retirada"?'<div class="lb">Retirada no local</div><div class="info"><b>📍 '+ENDERECO+'</b><span>'+HORARIO+'</span></div>'
+ :m==="retirada"?'<div class="lb">Retirada no local</div><div class="info"><b>📍 '+ENDERECO+'</b><span>'+HOJE()+'</span></div>'
  :'<div class="lb">Número da mesa</div><input class="obs" data-f="mesa" inputmode="numeric" placeholder="Ex.: 12" value="'+esc(ord.mesa)+'">';
  show('<button class="x" aria-label="Voltar">←</button><div class="chd"><h3>Seu pedido</h3></div><div class="dsc csc"><div class="cbody">'+
  '<div class="seg">'+seg.map(function(g){return '<button class="'+(m===g[0]?"on":"")+'" data-m="'+g[0]+'">'+g[1]+"<small>"+g[2]+"</small></button>"}).join("")+"</div>"+
@@ -653,7 +666,7 @@ function drawC(){
   }
  };
 }
-$("info").onclick=function(){show('<button class="x" aria-label="Fechar">←</button>'+PIN+'<h3 style="text-align:center">Bla Bla</h3><p class="ds" style="text-align:center">Lanchonete &amp; Pizzaria</p><div class="lb">Endereço</div><p style="margin:0">'+ENDERECO+'</p><div class="lb">Horário</div><p style="margin:0">'+HORARIO+'</p><div class="act" style="flex-direction:column"><button class="btn" id="wa" style="width:100%">Falar no WhatsApp</button><button class="btn sec" id="mp" style="width:100%">Ver localização no mapa</button></div>');$("sheet").onclick=function(e){if(e.target.closest(".x"))hide();if(e.target.id==="wa")window.open("https://wa.me/"+WHATS,"_blank");if(e.target.id==="mp")window.open(MAPS,"_blank","noopener")}};
+$("info").onclick=function(){show('<button class="x" aria-label="Fechar">←</button>'+PIN+'<h3 style="text-align:center">Bla Bla</h3><p class="ds" style="text-align:center">Lanchonete &amp; Pizzaria</p><div class="lb">Endereço</div><p style="margin:0">'+ENDERECO+'</p><div class="lb">Horário</div>'+HRS()+'<div class="act" style="flex-direction:column"><button class="btn" id="wa" style="width:100%">Falar no WhatsApp</button><button class="btn sec" id="mp" style="width:100%">Ver localização no mapa</button></div>');$("sheet").onclick=function(e){if(e.target.closest(".x"))hide();if(e.target.id==="wa")window.open("https://wa.me/"+WHATS,"_blank");if(e.target.id==="mp")window.open(MAPS,"_blank","noopener")}};
 var hpause=false,hlast=0;
 $("view").addEventListener("pointerover",function(e){if(e.target.closest(".hw"))hpause=true});
 $("view").addEventListener("pointerout",function(e){if(!e.relatedTarget||!e.relatedTarget.closest||!e.relatedTarget.closest(".hw"))hpause=false});
@@ -667,14 +680,15 @@ setInterval(function(){
  var x=hr.scrollLeft+hr.firstChild.offsetWidth+12;if(x>m+4)x=0;
  hr.scrollTo({left:x,behavior:"smooth"})},5000);
 $("hloc").onclick=function(){
- show('<button class="x" aria-label="Fechar">←</button>'+PIN+'<h3 style="text-align:center">Nossa localização</h3><p class="ds" style="text-align:center">Bla Bla – Lanchonete &amp; Pizzaria</p><div class="lb">Endereço</div><p style="margin:0">'+ENDERECO+'</p><div class="lb">Horário</div><p style="margin:0">'+HORARIO+'</p><div class="act"><a class="btn lnk" href="'+MAPS+'" target="_blank" rel="noopener">Abrir no Google Maps ↗</a></div>');
+ show('<button class="x" aria-label="Fechar">←</button>'+PIN+'<h3 style="text-align:center">Nossa localização</h3><p class="ds" style="text-align:center">Bla Bla – Lanchonete &amp; Pizzaria</p><div class="lb">Endereço</div><p style="margin:0">'+ENDERECO+'</p><div class="lb">Horário</div>'+HRS()+'<div class="act"><a class="btn lnk" href="'+MAPS+'" target="_blank" rel="noopener">Abrir no Google Maps ↗</a></div>');
  $("sheet").onclick=null};
 $("hhome").onclick=function(){window.scrollTo({top:0,behavior:"smooth"})};
 $("hmenu").onclick=function(){var p=document.querySelector(".pills");if(p)p.scrollIntoView({behavior:"smooth",block:"start"})};
 function hnav(){var p=document.querySelector(".pills");if(!p)return;var on=p.getBoundingClientRect().top<=170;$("hmenu").classList.toggle("on",on);$("hhome").classList.toggle("on",!on);$("dmenu").classList.toggle("on",on);$("dhome").classList.toggle("on",!on)}
 window.addEventListener("scroll",hnav,{passive:true});
-$("drf").innerHTML="<b>Endereço</b>"+ENDERECO+"<b>Horário</b>"+HORARIO;
-function dopen(o){$("drawer").classList.toggle("open",o);$("drov").classList.toggle("open",o);$("hamb").setAttribute("aria-expanded",o);$("drawer").setAttribute("aria-hidden",!o);document.body.style.overflow=o?"hidden":"";if(o)$("dclose").focus();else if(document.activeElement&&document.activeElement.closest&&document.activeElement.closest("#drawer"))$("hamb").focus()}
+function drfill(){$("drf").innerHTML="<b>Endereço</b>"+ENDERECO+"<b>Horário</b>"+HRS()}
+drfill();
+function dopen(o){if(o)drfill();$("drawer").classList.toggle("open",o);$("drov").classList.toggle("open",o);$("hamb").setAttribute("aria-expanded",o);$("drawer").setAttribute("aria-hidden",!o);document.body.style.overflow=o?"hidden":"";if(o)$("dclose").focus();else if(document.activeElement&&document.activeElement.closest&&document.activeElement.closest("#drawer"))$("hamb").focus()}
 $("hamb").onclick=function(){dopen(true)};
 $("dclose").onclick=$("drov").onclick=function(){dopen(false)};
 $("dhome").onclick=function(){dopen(false);window.scrollTo({top:0,behavior:"smooth"})};
