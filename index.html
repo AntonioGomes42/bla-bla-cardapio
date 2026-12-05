@@ -4,6 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Bla Bla – Lanchonete & Pizzaria · Cardápio</title>
+<link rel="icon" href="images/icon.svg" sizes="48x48">
+<link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="icons/favicon-16.png">
+<link rel="icon" type="image/svg+xml" href="images/icon.svg">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="manifest" href="icons/site.webmanifest">
+<meta name="theme-color" content="#7F1F20">
 <link href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
 :root{--wine:#7F1F20;--gold:#E8D19A;--aged:#B99A5B;--char:#292725;--ivory:#F7F0DF;--beige:#D8C6A0;--ink:#170c0c;
@@ -69,6 +76,7 @@ button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
 @media(min-width:960px){.grid{grid-template-columns:repeat(4,1fr)}}
 .card{text-align:left;background:linear-gradient(165deg,#3c1819 0%,#1b1010 70%);border:1px solid rgba(232,209,154,.14);border-radius:24px;padding:14px;display:flex;flex-direction:column;position:relative;transition:.2s;width:100%}
 .card:hover{transform:translateY(-3px);border-color:var(--aged)}
+.tg{align-self:flex-start;font-size:.62rem;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--gold);background:rgba(232,209,154,.12);border:1px solid rgba(232,209,154,.25);border-radius:10px;padding:2px 8px;margin-bottom:6px}
 .nm{font:600 .95rem/1.25 var(--sans);min-height:2.4em}
 .st{font-size:.72rem;color:var(--beige);margin-top:6px}
 .pr{display:flex;align-items:baseline;gap:7px;font-weight:700;color:var(--gold);padding-right:44px}
@@ -139,6 +147,11 @@ a.btn.lnk{display:block;text-align:center;text-decoration:none;flex:1}
 .ad img{display:block;width:100%;height:88px;object-fit:cover}
 .ad .pt{position:absolute;top:6px;left:6px;background:rgba(0,0,0,.65);color:var(--gold);font-size:.68rem;font-weight:700;padding:2px 8px;border-radius:10px}
 .ad .ck{position:absolute;top:6px;right:6px;width:22px;height:22px;border-radius:50%;background:var(--gold);color:var(--wine);display:none;place-items:center;font-size:.75rem;font-weight:700;font-style:normal}
+.szs{display:flex;gap:8px;flex-wrap:wrap}
+.sz{flex:1 1 auto;text-align:left;border:1px solid rgba(232,209,154,.25);background:rgba(247,240,223,.06);color:var(--beige);border-radius:16px;padding:9px 14px;font-size:.8rem;transition:.2s}
+.sz b{display:block;color:var(--gold);font-size:.92rem;margin-bottom:2px}
+.sz.on{background:var(--ivory);color:var(--wine);border-color:var(--ivory)}
+.sz.on b{color:var(--wine)}
 .ad .n{display:block;padding:7px 4px;font-size:.76rem;color:var(--beige)}
 .ad.on{border-color:var(--gold)}.ad.on .ck{display:grid}.ad.on .n{color:var(--gold);font-weight:700}
 .dft{flex:none;display:flex;gap:12px;align-items:center;padding:12px 20px calc(14px + env(safe-area-inset-bottom,0px));background:#1b1010;border-top:1px solid rgba(232,209,154,.18)}
@@ -337,52 +350,190 @@ var PIN='<svg class="big pin" viewBox="0 0 120 120" width="112" height="112" ari
 // FOTOS: quando tiver as fotos reais, informe aqui "Nome do item": "caminho-ou-url-da-foto.jpg"
 // (enquanto não houver foto, o item mostra uma imagem provisória)
 var IMGS={};
-var TAXA_ENTREGA=5; // taxa de entrega em R$ (0 = grátis)
+// A taxa de entrega não entra no total: a atendente informa o valor pelo WhatsApp.
 var CUPONS={"BLABLA10":0.1}; // código: desconto (0.1 = 10%)
-// item: [nome, descrição, preço, tempo, emoji, preço antigo (promoção)]
+// item: [nome, descrição, preço, tempo, emoji, preço antigo (promoção), tamanhos]
+// tipo (opcional, 8º campo): ex. "Cerveja" — aparece como etiqueta no card
+// tamanhos (opcional): [["Média",33,"8 fatias"],["Grande",38,"8 fatias"]] — o preço do item é o menor
 var CATS=[
-{id:"pizzas",nome:"Pizzas",ex:[["🧀","Borda catupiry",8],["🧀","Borda cheddar",8],["🫒","Azeitona",3],["🥓","Bacon",5]],it:[
-["Margherita","Molho de tomate, muçarela, tomate fatiado e manjericão.",42,"40 min","🍕",50],
-["Calabresa","Muçarela, calabresa fatiada, cebola e orégano.",44,"40 min","🍕",52],
-["Frango com catupiry","Frango desfiado, catupiry cremoso e muçarela.",48,"40 min","🍗"],
-["Portuguesa","Presunto, ovos, cebola, ervilha, pimentão e azeitona.",50,"45 min","🍕"],
-["Quatro queijos","Muçarela, provolone, parmesão e catupiry.",52,"40 min","🧀"]]},
-{id:"lanches",nome:"Lanches",ex:[["🥓","Bacon",4],["🍳","Ovo",3],["🧀","Queijo extra",3],["🥫","Cheddar",4]],it:[
-["X-Burguer","Pão, hambúrguer artesanal, queijo, alface e tomate.",18,"20 min","🍔"],
-["X-Bacon","Hambúrguer, bacon crocante, queijo e maionese da casa.",24,"20 min","🍔",30],
-["X-Tudo","Hambúrguer, presunto, ovo, bacon, queijo e salada.",28,"25 min","🥪"],
-["Misto quente","Pão na chapa com presunto e queijo derretido.",10,"10 min","🥪"]]},
-{id:"porcoes",nome:"Porções",ex:[["🥫","Barbecue",3],["🥓","Cheddar e bacon",6]],it:[
-["Batata frita","Porção crocante com sal e orégano.",22,"15 min","🍟",26],
-["Calabresa acebolada","Calabresa fatiada na chapa com cebola.",30,"20 min","🌭"],
-["Frango a passarinho","Frango frito e temperado, acompanha limão.",36,"25 min","🍗"]]},
-{id:"bebidas",nome:"Bebidas",ex:[["🧊","Gelo e limão",0]],it:[
-["Refrigerante lata","Coca-Cola, Guaraná ou Fanta, 350 ml.",6,"","🥤"],
-["Refrigerante 2 L","Coca-Cola ou Guaraná.",14,"","🍾"],
-["Suco natural","Laranja, acerola, maracujá ou caju, 500 ml.",9,"5 min","🍹"],
-["Água mineral","Com ou sem gás, 500 ml.",4,"","💧"]]},
+{id:"pizzas",nome:"Pizzas",ex:[],it:[
+["Pizza Mussarela","Molho, queijo mussarela, orégano e azeitonas",33,"","🍕",0,[["Média", 33.0, "8 fatias"], ["Grande", 38.0, "8 fatias"], ["Família", 48.0, "12 fatias"]]],
+["Pizza Queijo Coalho","Molho, queijo mussarela, queijo coalho, orégano e azeitonas",34,"","🍕",0,[["Média", 34.0, "8 fatias"], ["Grande", 39.0, "8 fatias"], ["Família", 49.0, "12 fatias"]]],
+["Pizza Presunto","Molho, queijo mussarela, presunto, orégano e azeitonas",35,"","🍕",0,[["Média", 35.0, "8 fatias"], ["Grande", 40.0, "8 fatias"], ["Família", 50.0, "12 fatias"]]],
+["Pizza Calabresa","Molho, queijo mussarela, calabresa, orégano, azeitonas e cebola",38,"","🍕",0,[["Média", 38.0, "8 fatias"], ["Grande", 47.0, "8 fatias"], ["Família", 55.0, "12 fatias"]]],
+["Pizza Frango Catupiry","Molho, queijo mussarela, frango, catupiry, orégano e azeitonas",38,"","🍕",0,[["Média", 38.0, "8 fatias"], ["Grande", 47.0, "8 fatias"], ["Família", 55.0, "12 fatias"]]],
+["Pizza Portuguesa","Molho, queijo mussarela, presunto, frango, ovo, tomate, cebola, pimentão, milho verde, orégano e azeitonas",39,"","🍕",0,[["Média", 39.0, "8 fatias"], ["Grande", 49.0, "8 fatias"], ["Família", 58.0, "12 fatias"]]],
+["Pizza Atum","Molho, queijo mussarela, atum, tomate, cebola, orégano e azeitonas",39,"","🍕",0,[["Média", 39.0, "8 fatias"], ["Grande", 49.0, "8 fatias"], ["Família", 58.0, "12 fatias"]]],
+["Pizza 4 Queijos","Mussarela, parmesão, coalho e catupiry",39,"","🍕",0,[["Média", 39.0, "8 fatias"], ["Grande", 49.0, "8 fatias"], ["Família", 58.0, "12 fatias"]]],
+["Pizza Salame","Molho, queijo mussarela, salame, tomate, orégano e azeitonas",40,"","🍕",0,[["Média", 40.0, "8 fatias"], ["Grande", 52.0, "8 fatias"], ["Família", 60.0, "12 fatias"]]],
+["Pizza Carne Seca","Molho, queijo mussarela, carne seca, tomate, cebola, pimentão, orégano e azeitonas",42,"","🍕",0,[["Média", 42.0, "8 fatias"], ["Grande", 55.0, "8 fatias"], ["Família", 63.0, "12 fatias"]]],
+["Pizza Camarão","Molho, queijo mussarela, camarão c/ casca, catupiry, alho torrado, orégano e azeitonas",44,"","🍕",0,[["Média", 44.0, "8 fatias"], ["Grande", 57.0, "8 fatias"], ["Família", 68.0, "12 fatias"]]],
+["Pizza Bacon","Mussarela, bacon, cebola, orégano e azeitona",42,"","🍕",0,[["Média", 42.0, "8 fatias"], ["Grande", 52.0, "8 fatias"], ["Família", 59.0, "12 fatias"]]]]},
+{id:"pizzasdoces",nome:"Pizzas Doces",ex:[],it:[
+["Pizza Doce Prestigio","Chocolate e prestígio",35,"","🍫",0,[["Média", 35.0], ["Grande", 42.0]]],
+["Pizza Doce Banana","Banana e chocolate",36,"","🍫",0,[["Média", 36.0], ["Grande", 45.0]]],
+["Pizza Doce Bombom","Bombom e chocolate",42,"","🍫",0,[["Média", 42.0], ["Grande", 50.0]]],
+["Pizza Doce Romeu e Julieta","",42,"","🍫",0,[["Média", 42.0], ["Grande", 52.0]]]]},
+{id:"lanches",nome:"Lanches",ex:[],it:[
+["Batata Frita (P)","",10,"","🍟"],
+["Coxinha de Frango","",5,"","🍗"],
+["Hamburguer","Pão, carne, ovo, alface e tomate",9,"","🍔"],
+["Hamburguer Americano","Pão, carne, mussarela, presunto e salada",12,"","🍔"],
+["Hamburguer Cheddar","Pão, carne, ovo, queijo cheddar e salada",13,"","🍔"],
+["Hamburguer Churrasco","Pão, 2 carnes, cheddar, calabresa, molho barbecue e cebola frita",16,"","🍔"],
+["Hamburguer Creme Cheese","Pão, 2 carnes, creme cheese e cebola frita no shoyo",16,"","🍔"],
+["Hamburguer Argentino","Pão, 2 carnes, 2 cheddar, bacon e salada",16,"","🍔"],
+["X-Frango","Pão, frango, mussarela, ovo e salada",14,"","🍔"],
+["X-Bacon","Pão, carne, ovo, queijo cheddar, bacon e salada",14,"","🍔"],
+["X-Bacon Duplo","Pão, 2 carnes, 2 ovos, 2 fatias queijo, bacon e salada",19,"","🍔"],
+["X-Tudo","Pão, carne, ovo, queijo parmesao, bacon, presunto, mussarela, calabresa, cheddar, barbecue, batata palha, milho e ervilha",19,"","🍔"],
+["Cachorro Quente Frango","",7,"","🌭"],
+["Misto Quente","Pão de forma, presunto e queijo mussarela",8,"","🥪"],
+["Sanduíche Natural","Pão, peito de frango, queijo coalho e salada",12,"","🥪"],
+["Pastel Mussarela","",6,"","🥟"],
+["Pastel Frango c/ Mussarela","",7,"","🥟"],
+["Pastel Presunto c/ Mussarela","",7,"","🥟"],
+["Pastel Calabresa c/ Mussarela","",8,"","🥟"],
+["Pastel Carne Seca c/ Mussarela","",10,"","🥟"],
+["Pastel Carne Seca c/ Catupiry","",10,"","🥟"],
+["Pastel Frango c/ Catupiry","",9,"","🥟"]]},
+{id:"tapiocas",nome:"Tapiocas",ex:[],it:[
+["Tapioca Coco","",8,"","🫓"],
+["Tapioca Queijo Coalho","",9,"","🫓"],
+["Tapioca Ovo c/ Queijo Coalho","",10,"","🫓"],
+["Tapioca Presunto c/ Queijo Coalho","",10,"","🫓"],
+["Tapioca Queijo Coalho c/ Coco","",10,"","🫓"],
+["Tapioca Banana c/ Leite Condensado","",10,"","🫓"],
+["Tapioca Calabresa c/ Queijo Coalho","",11,"","🫓"],
+["Tapioca Frango c/ Queijo Coalho","",11,"","🫓"],
+["Tapioca Frango c/ Queijo Cheddar","",12,"","🫓"],
+["Tapioca Pizza","Mussarela, calabresa e orégano",14,"","🫓"],
+["Tapioca Chocolate c/ Banana","",13,"","🫓"],
+["Tapioca Carne Seca c/ Queijo Coalho","",14,"","🫓"],
+["Tapioca Carne Seca c/ Cheddar","",14,"","🫓"],
+["Tapioca Mista","",18,"","🫓"]]},
+{id:"crepes",nome:"Crepes",ex:[],it:[
+["Crepe Mussarela e Orégano","",11,"","🥞"],
+["Crepe Presunto c/ Mussarela","",13,"","🥞"],
+["Crepe Calabresa c/ Mussarela e Orégano","",14,"","🥞"],
+["Crepe Frango c/ Mussarela","",14,"","🥞"],
+["Crepe Carne Seca c/ Mussarela","",16,"","🥞"],
+["Crepe Chocolate","",12,"","🥞"],
+["Crepe Banana Açúcar e Canela","",12,"","🥞"],
+["Crepe Prestigio","",13,"","🥞"],
+["Crepe Banana c/ Chocolate","",14,"","🥞"],
+["Crepe Bombom c/ Chocolate","",15,"","🥞"],
+["Crepe Frango c/ cream cheese","",18,"","🥞"]]},
+{id:"petiscos",nome:"Petiscos",ex:[],it:[
+["Pão de Alho","",7,"","🥖"],
+["Pastel 5 Unid","Consultar Sabor",20,"","🥟"],
+["Batata Frita","",27,"","🍟"],
+["Calabresa Acebolada","",28,"","🌭"],
+["Batata Frita c/ Queijo Cheddar","",30,"","🍟"],
+["Calabresa c/ Fritas","",35,"","🌭"],
+["Prato de Frios","Azeitona, Queijo Coalho, Salame e Presunto",33,"","🍟"],
+["Filé c/ Fritas","",57,"","🥩"],
+["Picanha c/ Fritas","",67,"","🥩"],
+["Porção Queijo Coalho","",23,"","🍟"],
+["Porção Camarão Alho e Óleo","",38,"","🍤"]]},
+{id:"saladas",nome:"Saladas",ex:[],it:[
+["Salada","Alface, tomate, cebola e milho verde",22,"","🥗"],
+["Salada Bla Bla","Alface, tomate, cebola, milho verde, cenoura, ovo, queijo mussarela, presunto, molho de mostarda, parmesão e frango",30,"","🥗"],
+["Salada Caesar","",25,"","🥗"],
+["Salada Especial Molho do João","",25,"","🥗"]]},
 {id:"doces",nome:"Sobremesas",ex:[],it:[
-["Pizza doce de chocolate","Chocolate ao leite com granulado.",38,"35 min","🍫"],
-["Pudim da casa","Fatia de pudim de leite condensado.",9,"","🍮"],
-["Petit gâteau","Bolinho quente com sorvete de creme.",18,"15 min","🍨",22]]}
+["Mousse","Consultar Sabor",7,"","🍮"],
+["Pudim","",8,"","🍮"],
+["Torta de Limão","",13,"","🥧"],
+["Torta de Abacaxi","",12.5,"","🥧"],
+["Torta de Ninho com Creme de Avelã","",15,"","🥧"],
+["Torta de Maracujá","",12.5,"","🥧"],
+["Torta de Chocolate","",13,"","🥧"],
+["Torta de Bombom","",15,"","🥧"],
+["Pavê","",13,"","🍰"]]},
+{id:"sucos",nome:"Sucos",ex:[["🥛","Com leite",2]],it:[
+["Suco de Caju","",7,"","🍹"],
+["Suco de Manga","",7,"","🍹"],
+["Suco de Goiaba","",7,"","🍹"],
+["Suco de Limão","",8,"","🍹"],
+["Suco de Acerola","",8,"","🍹"],
+["Suco de Abacaxi","",8,"","🍹"],
+["Suco de Cajá","",9,"","🍹"],
+["Suco de Maracujá","",10,"","🍹"],
+["Suco de Graviola","",9,"","🍹"],
+["Suco de Abacaxi c/ Hortelã","",10,"","🍹"],
+["Suco de Morango","",10,"","🍹"]]},
+{id:"bebidas",nome:"Bebidas",ex:[],it:[
+["Água s/ Gás","",2.5,"","💧"],
+["Água c/ Gás","",4.5,"","💧"],
+["Citrus","",7,"","🥤"],
+["H2O","",7,"","🥤"],
+["Coca Cola (Lata)","",7,"","🥤"],
+["Fanta (Lata)","",7,"","🥤"],
+["Guaraná (Lata)","",7,"","🥤"],
+["Sprite (Lata)","",7,"","🥤"],
+["Guaraná (1 Litro)","",12,"","🥤"],
+["Coca Cola (1 Litro)","",14,"","🥤"],
+["Guaraná (2 Litros)","",17,"","🥤"],
+["Coca Cola (2 Litros)","",17,"","🥤"]]},
+{id:"alcool",nome:"Bebidas Alcoólicas",ex:[],it:[
+["Cerveja Lata","",8,"","🍺",0,0,"Cerveja"],
+["Budweiser","",10,"","🍺",0,0,"Cerveja"],
+["Stella","",12,"","🍺",0,0,"Cerveja"],
+["Heineken","",12,"","🍺",0,0,"Cerveja"],
+["Corona","",12,"","🍺",0,0,"Cerveja"],
+["Red Bull","",14,"","🍺",0,0,"Cerveja"],
+["Vinho Pérgola","",30,"","🍷",0,0,"Vinho"],
+["Vinho Quinta do Morgado","",27,"","🍷",0,0,"Vinho"],
+["Black White (dose)","",14,"","🥃",0,0,"Bebida destilada (dose)"],
+["Quart. Montilla (dose)","",10,"","🥃",0,0,"Bebida destilada (dose)"],
+["Quart. Pitú (dose)","",8,"","🥃",0,0,"Bebida destilada (dose)"],
+["Quart. Dreher (dose)","",8,"","🥃",0,0,"Bebida destilada (dose)"],
+["Whisky Old Parr (dose)","",20,"","🥃",0,0,"Bebida destilada (dose)"],
+["Tequila (dose)","",15,"","🥃",0,0,"Bebida destilada (dose)"],
+["Quart. Vodka (dose)","",10,"","🥃",0,0,"Bebida destilada (dose)"],
+["Caipivodka de Limão","",12,"","🍹",0,0,"Caipivodka"],
+["Caipivodka de Abacaxi","",14,"","🍹",0,0,"Caipivodka"],
+["Caipivodka de Caju","",14,"","🍹",0,0,"Caipivodka"],
+["Caipivodka de Cajá","",14,"","🍹",0,0,"Caipivodka"],
+["Caipivodka de Maracujá","",15,"","🍹",0,0,"Caipivodka"],
+["Caipivodka de Kiwi","",13,"","🍹",0,0,"Caipivodka"],
+["Caipivodka de Morango","",15,"","🍹",0,0,"Caipivodka"],
+["Caipirinha de Limão","",12,"","🍹",0,0,"Caipirinha"],
+["Caipirinha de Abacaxi","",14,"","🍹",0,0,"Caipirinha"],
+["Caipirinha de Caju","",14,"","🍹",0,0,"Caipirinha"],
+["Caipirinha de Cajá","",14,"","🍹",0,0,"Caipirinha"],
+["Caipirinha de Morango","",14,"","🍹",0,0,"Caipirinha"],
+["Caipirinha de Maracujá","",12,"","🍹",0,0,"Caipirinha"]]}
 ];
-var HERO=[["Especial da casa","Pizza\nCalabresa","Calabresa"],["Oferta do lanche","X-Bacon\nem promoção","X-Bacon"],["Para fechar bem","Petit\ngâteau","Petit gâteau"]];
-var ALL=[];CATS.forEach(function(c,ci){c.it.forEach(function(x){ALL.push({n:x[0],d:x[1],p:x[2],t:x[3],e:x[4],old:x[5],img:IMGS[x[0]],c:ci,id:ALL.length})})});
+var HERO=[["Especial da casa","Pizza\nCalabresa","Pizza Calabresa"],["Lanche da casa","X-Bacon\nDuplo","X-Bacon Duplo"],["Para fechar bem","Torta de Ninho\ncom Avelã","Torta de Ninho com Creme de Avelã"]];
+var RECS=["Coca Cola (Lata)","Guaraná (Lata)","Fanta (Lata)","Água s/ Gás"]; // sugestões em "Combine com uma bebida"
+var NOREC=["bebidas","sucos","alcool"]; // categorias que não mostram essa sugestão
+var ALL=[];CATS.forEach(function(c,ci){c.it.forEach(function(x){ALL.push({n:x[0],d:x[1],p:x[2],t:x[3],e:x[4],old:x[5],v:x[6],tag:x[7],img:IMGS[x[0]],c:ci,id:ALL.length})})});
 var R=function(v){return "R$ "+v.toFixed(2).replace(".",",")},$=function(i){return document.getElementById(i)};
 function ph(e){return "data:image/svg+xml,"+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300"><defs><radialGradient id="g" cx=".5" cy=".4" r=".85"><stop offset="0" stop-color="#5e1a1b"/><stop offset="1" stop-color="#1b0e0e"/></radialGradient></defs><rect width="400" height="300" fill="url(#g)"/><ellipse cx="200" cy="262" rx="118" ry="13" fill="#000" opacity=".35"/><circle cx="200" cy="148" r="112" fill="#F7F0DF"/><circle cx="200" cy="148" r="94" fill="none" stroke="#D8C6A0" stroke-width="3"/><circle cx="200" cy="148" r="82" fill="#efe3c3"/><text x="200" y="188" font-size="108" text-anchor="middle">'+e+'</text></svg>')}
 function IMG(o,c){return '<img'+(c?' class="'+c+'"':'')+' src="'+(o.img||ph(o.e))+'" alt="'+o.n+'" loading="lazy">'}
-var IC={all:"✨",pizzas:"🍕",lanches:"🍔",porcoes:"🍟",bebidas:"🥤",doces:"🍰"};
+var IC={all:"✨",pizzas:"🍕",pizzasdoces:"🍫",lanches:"🍔",tapiocas:"🫓",crepes:"🥞",petiscos:"🍟",saladas:"🥗",doces:"🍰",sucos:"🍹",bebidas:"🥤",alcool:"🍺"};
 function sec(c,n){return '<div class="sec"><span class="si" aria-hidden="true">'+IC[c.id]+'</span><h2>'+c.nome+'</h2><small>'+n+(n>1?" itens":" item")+'</small></div>'}
 var cart=[],cat="all",view="home",cur=null,hpos=0,ord={mode:"entrega",name:"",phone:"",addr:"",ref:"",mesa:"",pay:"Pix",coupon:"",pct:0,cmsg:""};
+// Dados do pedido salvos no navegador (localStorage), para o cliente não digitar de novo
+var LSK="blabla_pedido",LSF=["mode","name","phone","addr","ref","mesa","pay"];
+function lsSave(){try{var s={};LSF.forEach(function(k){s[k]=ord[k]});localStorage.setItem(LSK,JSON.stringify(s))}catch(e){}}
+function lsLoad(){try{var s=JSON.parse(localStorage.getItem(LSK)||"null");if(!s)return;
+ LSF.forEach(function(k){if(typeof s[k]==="string")ord[k]=s[k]});
+ if(["entrega","retirada","mesa"].indexOf(ord.mode)<0)ord.mode="entrega";
+ if(["Pix","Cartão","Dinheiro"].indexOf(ord.pay)<0)ord.pay="Pix";
+}catch(e){}}
+lsLoad();
 
-function card(o){return '<button class="card" data-id="'+o.id+'"><div class="ph">'+IMG(o)+'</div><span class="nm">'+o.n+'</span><span class="st">A partir de</span><span class="pr">'+R(o.p)+(o.old?"<s>"+R(o.old)+"</s>":"")+'</span><span class="pl" aria-hidden="true">+</span></button>'}
+function card(o){return '<button class="card" data-id="'+o.id+'"><div class="ph">'+IMG(o)+'</div>'+(o.tag?'<span class="tg">'+o.tag+'</span>':'')+'<span class="nm">'+o.n+'</span><span class="st">'+(o.v?"A partir de":"&nbsp;")+'</span><span class="pr">'+R(o.p)+(o.old?"<s>"+R(o.old)+"</s>":"")+'</span><span class="pl" aria-hidden="true">+</span></button>'}
 function byName(n){return ALL.filter(function(o){return o.n===n})[0]}
 function render(){
  var ps=document.querySelector(".pills"),psl=ps?ps.scrollLeft:0,t=$("q").value.trim().toLowerCase(),h="",l;
  if(view==="home"){
   if(!t)h+='<div class="hw"><button class="ar l" data-ar="-1" aria-label="Anterior">‹</button><button class="ar r" data-ar="1" aria-label="Próximo">›</button><div class="hero" id="hero">'+HERO.map(function(s){var o=byName(s[2]);return '<div class="sl">'+IMG(o,"sli")+'<small>'+s[0]+'</small><h2>'+s[1]+'</h2><button class="cta" data-id="'+o.id+'">Pedir agora</button></div>'}).join("")+'</div></div><div class="dots" id="dots">'+HERO.map(function(){return "<i></i>"}).join("")+"</div>";
-  h+='<div class="pills"><button class="pill'+(cat==="all"?" on":"")+'" data-k="all"><i>'+IC.all+'</i>Todos</button>'+CATS.map(function(c){return '<button class="pill'+(cat===c.id?" on":"")+'" data-k="'+c.id+'"><i>'+IC[c.id]+'</i>'+c.nome+"</button>"}).join("")+"</div>";
-  l=ALL.filter(function(o){return(cat==="all"||CATS[o.c].id===cat)&&(!t||(o.n+" "+o.d).toLowerCase().indexOf(t)>-1)});
+  var ac=t?"all":cat;h+='<div class="pills"><button class="pill'+(ac==="all"?" on":"")+'" data-k="all"><i>'+IC.all+'</i>Todos</button>'+CATS.map(function(c){return '<button class="pill'+(ac===c.id?" on":"")+'" data-k="'+c.id+'"><i>'+IC[c.id]+'</i>'+c.nome+"</button>"}).join("")+"</div>";
+  l=ALL.filter(function(o){return(cat==="all"||t||CATS[o.c].id===cat)&&(!t||(o.n+" "+o.d+" "+(o.tag||"")).toLowerCase().indexOf(t)>-1)});
   var any=0;CATS.forEach(function(c,ci){var g=l.filter(function(o){return o.c===ci});if(g.length){any=1;h+=sec(c,g.length)+'<div class="grid">'+g.map(card).join("")+"</div>"}});if(!any)h+='<p class="empty">Nada encontrado. Tente outro nome.</p>';
  }
  $("view").innerHTML=h;
@@ -407,39 +558,53 @@ function toast(m){var t=$("toast");t.textContent=m||"Adicionado ao pedido";t.cla
 function unit(o){return o.p+o.ex.reduce(function(s,e){return s+e[2]},0)}
 $("fab").onclick=function(){drawC()};
 
-function detail(id){cur={o:ALL[id],q:1,ex:[],obs:""};drawD()}
+function detail(id){cur={o:ALL[id],q:1,ex:[],obs:"",s:0,p:ALL[id].p};drawD()}
 function TW(h){return '<div class="tw"><button class="ar l off" data-tar="-1" aria-label="Anterior">‹</button><button class="ar r off" data-tar="1" aria-label="Próximo">›</button><div class="tiles">'+h+"</div></div>"}
 function tarr(t){var w=t.parentNode,l=w.querySelector(".ar.l"),r=w.querySelector(".ar.r"),m=t.scrollWidth-t.clientWidth;if(!l)return;l.classList.toggle("off",t.scrollLeft<4);r.classList.toggle("off",t.scrollLeft>m-4)}
 function tall(){document.querySelectorAll("#sheet .tiles").forEach(tarr)}
 $("sheet").addEventListener("scroll",function(e){if(e.target.classList&&e.target.classList.contains("tiles"))tarr(e.target)},true);
-$("sheet").addEventListener("input",function(e){var t=e.target;if(t.dataset&&t.dataset.f)ord[t.dataset.f]=t.value;if(t.id==="obs"){t.style.height="auto";t.style.height=Math.max(84,t.scrollHeight)+"px"}});
+$("sheet").addEventListener("input",function(e){var t=e.target;if(t.dataset&&t.dataset.f){ord[t.dataset.f]=t.value;lsSave()}if(t.id==="obs"){t.style.height="auto";t.style.height=Math.max(84,t.scrollHeight)+"px"}});
 window.addEventListener("resize",tall);
-function refD(){var o=cur.o,c=CATS[o.c],exs=cur.ex.map(function(i){return c.ex[i]}),a=exs.reduce(function(t,e){return t+e[2]},0);$("qn").textContent=cur.q;$("tb").textContent="Adicionar · "+R(unit({p:o.p,ex:exs})*cur.q);if($("as"))$("as").textContent=a?"+ "+R(a):"Opcional"}
+function refD(){var o=cur.o,c=CATS[o.c],exs=cur.ex.map(function(i){return c.ex[i]}),a=exs.reduce(function(t,e){return t+e[2]},0);$("qn").textContent=cur.q;if(o.v)$("dp").textContent=R(cur.p);$("tb").textContent="Adicionar · "+R(unit({p:cur.p,ex:exs})*cur.q);if($("as"))$("as").textContent=a?"+ "+R(a):"Opcional"}
 function drawD(){
- var o=cur.o,c=CATS[o.c],recs=ALL.filter(function(x){return CATS[x.c].id==="bebidas"&&x.id!==o.id}).slice(0,4);
- show('<button class="x" aria-label="Voltar">←</button><div class="dsc"><div class="dimg">'+IMG(o)+'</div><div class="dbody"><small class="dcat">'+c.nome+'</small><div class="drow"><h3>'+o.n+'</h3><span class="pr" style="padding:0">'+R(o.p)+(o.old?"<s>"+R(o.old)+"</s>":"")+'</span></div><div class="dmeta">'+(o.t?"<span>⏱ "+o.t+"</span>":"")+"<span>"+IC[c.id]+" "+c.nome+"</span></div><p class=\"ds\">"+o.d+"</p>"+
+ var o=cur.o,c=CATS[o.c],recs=RECS.map(byName).filter(function(x){return x&&x.id!==o.id});
+ show('<button class="x" aria-label="Voltar">←</button><div class="dsc"><div class="dimg">'+IMG(o)+'</div><div class="dbody"><small class="dcat">'+c.nome+'</small><div class="drow"><h3>'+o.n+'</h3><span class="pr" id="dp" style="padding:0">'+R(o.p)+(o.old?"<s>"+R(o.old)+"</s>":"")+'</span></div><div class="dmeta">'+(o.t?"<span>⏱ "+o.t+"</span>":"")+"<span>"+IC[c.id]+" "+c.nome+"</span>"+(o.tag?"<span>"+o.tag+"</span>":"")+"</div><p class=\"ds\">"+o.d+"</p>"+
+ (o.v?'<div class="lb">Tamanho</div><div class="szs">'+o.v.map(function(v,i){return '<button class="sz'+(i===cur.s?" on":"")+'" data-s="'+i+'"><b>'+v[0]+"</b>"+(v[2]?v[2]+" · ":"")+R(v[1])+"</button>"}).join("")+"</div>":"")+
  (c.ex.length?'<div class="lb lr">Adicionais<span id="as">Opcional</span></div>'+TW(c.ex.map(function(e,i){return '<button class="ad" data-e="'+i+'">'+IMG({e:e[0],n:e[1]})+'<span class="pt">'+(e[2]?"+ "+R(e[2]):"Grátis")+'</span><i class="ck">✓</i><span class="n">'+e[1]+"</span></button>"}).join("")):"")+
- (c.id!=="bebidas"?'<div class="lb">Combine com uma bebida</div>'+TW(recs.map(function(r){return '<button class="ad" data-r="'+r.id+'">'+IMG(r)+'<span class="pt">'+R(r.p)+'</span><i class="ck">✓</i><span class="n">'+r.n.replace("Refrigerante","Refri")+"</span></button>"}).join("")):"")+
+ (NOREC.indexOf(c.id)<0&&recs.length?'<div class="lb">Combine com uma bebida</div>'+TW(recs.map(function(r){return '<button class="ad" data-r="'+r.id+'">'+IMG(r)+'<span class="pt">'+R(r.p)+'</span><i class="ck">✓</i><span class="n">'+r.n.replace("Refrigerante","Refri")+"</span></button>"}).join("")):"")+
  '<div class="lb">Observações</div><textarea class="obs" id="obs" rows="3" placeholder="Ex.: sem cebola, ponto da carne, retirar tomate...">'+cur.obs+'</textarea></div></div><div class="dft"><div class="qty"><button data-a="-" aria-label="Diminuir">−</button><b id="qn"></b><button data-a="+" aria-label="Aumentar">+</button></div><button class="btn" data-a="add" id="tb"></button></div>',"det");
  refD();tall();
  $("sheet").onclick=function(e){
   var t=e.target.closest("button");if(!t)return;
   if(t.classList.contains("x")){hide();return}
   if(t.dataset.tar){var tl=t.parentNode.querySelector(".tiles");tl.scrollBy({left:t.dataset.tar*tl.clientWidth*.8,behavior:"smooth"});return}
+  if(t.dataset.s!==undefined){cur.s=+t.dataset.s;cur.p=o.v[cur.s][1];t.parentNode.querySelectorAll(".sz").forEach(function(b){b.classList.toggle("on",b===t)});refD();return}
   cur.obs=$("obs").value;
   if(t.dataset.e!==undefined){var i=+t.dataset.e,j=cur.ex.indexOf(i);j>-1?cur.ex.splice(j,1):cur.ex.push(i);t.classList.toggle("on",j<0);refD()}
   else if(t.dataset.r){var r=ALL[+t.dataset.r];cart.push({id:r.id,n:r.n,u:r.p,q:1,ex:[],obs:""});upd();toast();t.classList.add("on")}
   else if(t.dataset.a==="-"){if(cur.q>1)cur.q--;refD()}
   else if(t.dataset.a==="+"){cur.q++;refD()}
-  else if(t.dataset.a==="add"){var exs=cur.ex.map(function(k){return c.ex[k]});cart.push({id:o.id,n:o.n,u:unit({p:o.p,ex:exs}),q:cur.q,ex:exs.map(function(e){return e[1]}),obs:cur.obs.trim()});$("ov").classList.remove("show");upd();toast()}
+  else if(t.dataset.a==="add"){var exs=cur.ex.map(function(k){return c.ex[k]});cart.push({id:o.id,n:o.n+(o.v?" ("+o.v[cur.s][0]+")":""),u:unit({p:cur.p,ex:exs}),q:cur.q,ex:exs.map(function(e){return e[1]}),obs:cur.obs.trim()});$("ov").classList.remove("show");upd();toast()}
  };
 }
 function sum(){return cart.reduce(function(s,i){return s+i.u*i.q},0)}
-var prevN=0;function upd(){var n=cart.reduce(function(s,i){return s+i.q},0),b=$("bd"),f=$("fab");b.textContent=n;b.classList.toggle("on",n>0);if(n>prevN){f.classList.remove("bump");void f.offsetWidth;f.classList.add("bump")}prevN=n}
+var CSK="blabla_carrinho";
+function cartSave(){try{if(cart.length)localStorage.setItem(CSK,JSON.stringify(cart));else localStorage.removeItem(CSK)}catch(e){}}
+// restaura o pedido não enviado; descarta itens que não existem mais e recalcula preços pelo cardápio atual
+function cartLoad(){try{var s=JSON.parse(localStorage.getItem(CSK)||"null");if(!Array.isArray(s))return;
+ s.forEach(function(i){var o=ALL[i&&i.id];if(!o||typeof i.n!=="string"||i.n.indexOf(o.n)!==0)return;
+  var q=Math.floor(+i.q);if(!(q>0&&q<100))return;
+  var p=o.p;if(o.v){var v=o.v.filter(function(x){return i.n===o.n+" ("+x[0]+")"})[0];if(!v)return;p=v[1]}else if(i.n!==o.n)return;
+  var exn=Array.isArray(i.ex)?i.ex:[],tot=0,ok=true;
+  exn.forEach(function(nm){var e=CATS[o.c].ex.filter(function(x){return x[1]===nm})[0];if(e)tot+=e[2];else ok=false});
+  if(!ok)return;
+  cart.push({id:o.id,n:i.n,u:p+tot,q:q,ex:exn.slice(),obs:typeof i.obs==="string"?i.obs:""})})}catch(e){}}
+var prevN=0;function upd(){cartSave();var n=cart.reduce(function(s,i){return s+i.q},0),b=$("bd"),f=$("fab");b.textContent=n;b.classList.toggle("on",n>0);if(n>prevN){f.classList.remove("bump");void f.offsetWidth;f.classList.add("bump")}prevN=n}
+cartLoad();prevN=cart.reduce(function(s,i){return s+i.q},0);upd();
 var EMPTY='<svg viewBox="0 0 160 120" width="170" height="128" aria-hidden="true"><ellipse cx="80" cy="106" rx="46" ry="6" fill="#000" opacity=".3"/><circle cx="80" cy="56" r="40" fill="#F7F0DF"/><circle cx="80" cy="56" r="31" fill="none" stroke="#D8C6A0" stroke-width="2"/><circle cx="80" cy="56" r="22" fill="#efe3c3"/><g stroke="#E8D19A" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M17 24v12a7 7 0 0 0 14 0V24M24 24v10M24 43v38"/><path d="M137 24c-9 6-9 24-1 30v28"/></g></svg>';
 var TRASH='<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 12h10l1-12M9 7V4h6v3"/></svg>';
 function esc(x){return String(x).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/"/g,"&quot;")}
-function tots(){var sub=sum(),fee=ord.mode==="entrega"?TAXA_ENTREGA:0,dis=Math.round(sub*ord.pct*100)/100;return{sub:sub,fee:fee,dis:dis,tot:sub+fee-dis}}
+function tots(){var sub=sum(),fee=0,dis=Math.round(sub*ord.pct*100)/100;return{sub:sub,fee:fee,dis:dis,tot:sub+fee-dis}}
 function drawC(){
  if(!cart.length){
   var sg=ALL.filter(function(o){return o.old}).slice(0,4);
@@ -455,36 +620,39 @@ function drawC(){
  '<div class="seg">'+seg.map(function(g){return '<button class="'+(m===g[0]?"on":"")+'" data-m="'+g[0]+'">'+g[1]+"<small>"+g[2]+"</small></button>"}).join("")+"</div>"+
  '<div class="lb">Itens</div>'+cart.map(function(i,j){return '<div class="ci">'+IMG(ALL[i.id]||{e:"🍽",n:i.n})+'<div class="cin"><b>'+i.n+'</b><span class="cp">Preço un.: '+R(i.u)+"</span>"+(i.ex.length?'<span class="cp">+ '+i.ex.join(", ")+"</span>":"")+(i.obs?'<span class="cp">Obs.: '+esc(i.obs)+"</span>":"")+'<div class="qs"><button data-q="'+j+'" data-d="-1" aria-label="Diminuir">−</button><b>'+i.q+'</b><button data-q="'+j+'" data-d="1" aria-label="Aumentar">+</button></div></div><div class="cr"><button class="trash" data-r="'+j+'" aria-label="Remover item">'+TRASH+'</button><span class="cpr">'+R(i.u*i.q)+"</span></div></div>"}).join("")+
  blk+
- '<div class="lb">Seus dados</div><input class="obs" data-f="name" placeholder="Nome completo *" autocomplete="name" value="'+esc(ord.name)+'"><input class="obs" data-f="phone" type="tel" placeholder="Telefone / WhatsApp" autocomplete="tel" value="'+esc(ord.phone)+'">'+
+ '<div class="lb lr">Seus dados<span>Opcional</span></div><input class="obs" data-f="name" placeholder="Nome (opcional)" autocomplete="name" value="'+esc(ord.name)+'"><input class="obs" data-f="phone" type="tel" placeholder="Telefone / WhatsApp (opcional)" autocomplete="tel" value="'+esc(ord.phone)+'">'+
  '<div class="lb">Forma de pagamento</div><div class="pays">'+["Pix","Cartão","Dinheiro"].map(function(p){return '<button class="pay'+(ord.pay===p?" on":"")+'" data-pay="'+p+'">'+p+"</button>"}).join("")+"</div>"+
  '<div class="lb">Cupom de desconto</div><div class="cup"><input class="obs" data-f="coupon" placeholder="Digite seu cupom" autocapitalize="characters" value="'+esc(ord.coupon)+'"><button class="cbtn" data-a="cup">Aplicar</button></div>'+(ord.cmsg?'<p class="cmsg">'+ord.cmsg+"</p>":"")+
- '<div class="lb">Resumo do pedido</div><div class="sum"><div class="sr"><span>Subtotal</span><span>'+R(T.sub)+"</span></div>"+(m==="entrega"?'<div class="sr"><span>Taxa de entrega</span><span>'+(T.fee?R(T.fee):"Grátis")+"</span></div>":"")+(T.dis?'<div class="sr"><span>Desconto</span><span>− '+R(T.dis)+"</span></div>":"")+'<div class="sr t"><span>Total</span><span>'+R(T.tot)+"</span></div></div>"+
+ '<div class="lb">Resumo do pedido</div><div class="sum"><div class="sr"><span>Subtotal</span><span>'+R(T.sub)+"</span></div>"+(m==="entrega"?'<div class="sr"><span>Taxa de entrega</span><span>A combinar</span></div>':"")+(T.dis?'<div class="sr"><span>Desconto</span><span>− '+R(T.dis)+"</span></div>":"")+'<div class="sr t"><span>'+(m==="entrega"?"Total (sem a entrega)":"Total")+'</span><span>'+R(T.tot)+"</span></div></div>"+
  '</div></div><div class="dft"><button class="btn" data-a="send">Enviar pedido · '+R(T.tot)+"</button></div>","det");
  var n=document.querySelector("#sheet .csc");if(n)n.scrollTop=st;
  $("sheet").onclick=function(e){
   var t=e.target.closest("button");if(!t)return;
   if(t.classList.contains("x")){hide();return}
-  if(t.dataset.m){ord.mode=t.dataset.m;drawC()}
-  else if(t.dataset.pay){ord.pay=t.dataset.pay;drawC()}
+  if(t.dataset.m){ord.mode=t.dataset.m;lsSave();drawC()}
+  else if(t.dataset.pay){ord.pay=t.dataset.pay;lsSave();drawC()}
   else if(t.dataset.q!==undefined){var it=cart[+t.dataset.q];it.q=Math.max(1,it.q+(+t.dataset.d));upd();drawC()}
   else if(t.dataset.r!==undefined){cart.splice(+t.dataset.r,1);upd();drawC()}
-  else if(t.dataset.a==="cup"){var c=ord.coupon.trim().toUpperCase();if(CUPONS[c]){ord.pct=CUPONS[c];ord.cmsg="Cupom aplicado: "+Math.round(CUPONS[c]*100)+"% de desconto."}else{ord.pct=0;ord.cmsg=c?"Cupom inválido.":""}drawC()}
+  else if(t.dataset.a==="cup"){var c=ord.coupon.trim().toUpperCase();if(CUPONS[c]){ord.pct=CUPONS[c];ord.cmsg="Cupom aplicado: "+Math.round(CUPONS[c]*100)+"% de desconto."}else{ord.pct=0;ord.cmsg=c?"Cupom inválido.":""}lsSave();drawC()}
   else if(t.dataset.a==="send"){
-   var T2=tots(),err="";
-   if(!ord.name.trim())err="Informe seu nome.";
-   else if(m==="entrega"&&!ord.addr.trim())err="Informe o endereço de entrega.";
+   lsSave();var T2=tots(),err="";
+   if(m==="entrega"&&!ord.addr.trim())err="Informe o endereço de entrega.";
    else if(m==="mesa"&&!ord.mesa.trim())err="Informe o número da mesa.";
    if(err){toast(err);return}
-   var L=["*Pedido – Bla Bla*","","*Tipo:* "+(m==="entrega"?"Entrega":m==="retirada"?"Retirada no local":"Mesa "+ord.mesa.trim()),"*Nome:* "+ord.name.trim()];
-   if(ord.phone.trim())L.push("*Telefone:* "+ord.phone.trim());
-   if(m==="entrega")L.push("*Endereço:* "+ord.addr.trim()+(ord.ref.trim()?" ("+ord.ref.trim()+")":""));
-   L.push("","*Itens:*");
-   cart.forEach(function(i){L.push(i.q+"x "+i.n+(i.ex.length?" (+ "+i.ex.join(", ")+")":"")+(i.obs?" – "+i.obs:"")+" – "+R(i.u*i.q))});
-   L.push("","Subtotal: "+R(T2.sub));
-   if(m==="entrega")L.push("Entrega: "+(T2.fee?R(T2.fee):"Grátis"));
-   if(T2.dis)L.push("Desconto: − "+R(T2.dis));
-   L.push("*Total: "+R(T2.tot)+"*","Pagamento: "+ord.pay);
-   window.open("https://wa.me/"+WHATS+"?text="+encodeURIComponent(L.join("\n")),"_blank");
+   var SEP="━━━━━━━━━━━━━━━━",one=function(x){return String(x).replace(/\s*\n\s*/g," ").trim()},
+   L=["Olá! 👋 Eu gostaria de fazer o seguinte pedido:","",SEP,"🍽️ *PEDIDO – BLA BLA*",SEP,"",m==="entrega"?"🛵 *Entrega*":m==="retirada"?"🏪 *Retirada no local*":"🪑 *Mesa "+one(ord.mesa)+"*"],cli=[];
+   if(ord.name.trim())cli.push("👤 *Nome:* "+one(ord.name));
+   if(ord.phone.trim())cli.push("📞 *Telefone:* "+one(ord.phone));
+   if(m==="entrega"){cli.push("📍 *Endereço:* "+one(ord.addr));if(ord.ref.trim())cli.push("🔎 *Referência:* "+one(ord.ref))}
+   if(cli.length){L.push("");cli.forEach(function(x){L.push(x)})}
+   L.push("",SEP,"🧾 *ITENS*",SEP,"");
+   cart.forEach(function(i){var o=ALL[i.id];L.push((o?o.e:"▪️")+" *"+i.q+"x* "+i.n);if(i.ex.length)L.push("      ➕ "+i.ex.join(", "));if(i.obs)L.push("      📝 _"+one(i.obs)+"_");L.push("      💵 "+R(i.u*i.q));L.push("")});
+   L.push(SEP,"Subtotal: "+R(T2.sub));
+   if(T2.dis)L.push("🏷️ Desconto: − "+R(T2.dis));
+   L.push("",m==="entrega"?"💰 *TOTAL DOS ITENS: "+R(T2.tot)+"* _(sem a entrega)_":"💰 *TOTAL: "+R(T2.tot)+"*","💳 *Pagamento:* "+ord.pay,"");
+   L.push(m==="entrega"?"🛵 Poderia me informar quanto ficará o total com a taxa de entrega? Obrigado! 🙏":"Fico no aguardo da confirmação. Obrigado! 🙏");
+   window.open("https://api.whatsapp.com/send?phone="+WHATS+"&text="+encodeURIComponent(L.join("\n")),"_blank");
+   cart.length=0;upd();hide();toast("Pedido enviado pelo WhatsApp");
   }
  };
 }
