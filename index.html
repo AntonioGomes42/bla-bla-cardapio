@@ -3,7 +3,31 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Bla Bla – Lanchonete & Pizzaria · Cardápio</title>
+<title>Bla Bla Lanchonete &amp; Pizzaria | Cardápio – Santa Cecília, PB</title>
+<meta name="description" content="Cardápio da Bla Bla Lanchonete &amp; Pizzaria em Santa Cecília, PB: pizzas, lanches, tapiocas, crepes, petiscos e sucos. Monte seu pedido e envie pelo WhatsApp.">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="geo.region" content="BR-PB">
+<meta name="geo.placename" content="Santa Cecília">
+<!-- SEO: domínio do site = blablapizzaria.com.br (se mudar, atualize também robots.txt e sitemap.xml) -->
+<link rel="canonical" href="https://blablapizzaria.com.br/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:site_name" content="Bla Bla Lanchonete &amp; Pizzaria">
+<meta property="og:title" content="Bla Bla Lanchonete &amp; Pizzaria | Cardápio – Santa Cecília, PB">
+<meta property="og:description" content="Cardápio da Bla Bla Lanchonete &amp; Pizzaria em Santa Cecília, PB: pizzas, lanches, tapiocas, crepes, petiscos e sucos. Monte seu pedido e envie pelo WhatsApp.">
+<meta property="og:url" content="https://blablapizzaria.com.br/">
+<meta property="og:image" content="https://blablapizzaria.com.br/images/og-image.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Logo da Bla Bla Lanchonete &amp; Pizzaria">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Bla Bla Lanchonete &amp; Pizzaria | Cardápio – Santa Cecília, PB">
+<meta name="twitter:description" content="Cardápio da Bla Bla Lanchonete &amp; Pizzaria em Santa Cecília, PB: pizzas, lanches, tapiocas, crepes, petiscos e sucos. Monte seu pedido e envie pelo WhatsApp.">
+<meta name="twitter:image" content="https://blablapizzaria.com.br/images/og-image.jpg">
+<meta name="twitter:image:alt" content="Logo da Bla Bla Lanchonete &amp; Pizzaria">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<script type="application/ld+json" id="ld">{"@context": "https://schema.org", "@type": "Restaurant", "name": "Bla Bla Lanchonete & Pizzaria", "alternateName": "Bla Bla", "description": "Lanchonete e pizzaria em Santa Cecília, PB, com pizzas, lanches, tapiocas, crepes, petiscos, sucos e bebidas. Pedidos pelo WhatsApp.", "url": "https://blablapizzaria.com.br/", "image": ["https://blablapizzaria.com.br/images/og-image.jpg"], "logo": "https://blablapizzaria.com.br/icons/icon-512.png", "telephone": "+55 81 98224-1618", "servesCuisine": ["Pizza", "Lanches", "Tapiocas", "Crepes", "Petiscos"], "address": {"@type": "PostalAddress", "streetAddress": "R. João S Santos, 170", "addressLocality": "Santa Cecília", "addressRegion": "PB", "postalCode": "58463-000", "addressCountry": "BR"}, "hasMap": "https://maps.app.goo.gl/KRSrtuYyjVo2s1V56"}</script>
 <link rel="icon" type="image/svg+xml" href="images/icon.svg">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <link rel="manifest" href="icons/site.webmanifest">
@@ -181,10 +205,6 @@ textarea.obs{display:block;resize:none;min-height:84px;line-height:1.45;font-siz
 .pays{display:flex;gap:8px}
 .pay{flex:1;padding:11px 6px;border-radius:14px;border:1px solid rgba(232,209,154,.25);background:rgba(247,240,223,.06);font-weight:600;font-size:.88rem;transition:.2s}
 .pay.on{background:var(--gold);color:var(--wine);border-color:var(--gold)}
-.cup{display:flex;gap:8px}
-.cup .obs{flex:1;margin-bottom:0}
-.cbtn{flex:none;padding:0 18px;border-radius:14px;background:var(--gold);color:var(--wine);font-weight:700}
-.cmsg{margin:8px 2px 0;font-size:.8rem;color:var(--gold)}
 .sum{background:rgba(247,240,223,.06);border:1px solid rgba(232,209,154,.15);border-radius:18px;padding:12px 16px}
 .sr{display:flex;justify-content:space-between;font-size:.9rem;color:var(--beige);padding:4px 0}
 .sr.t{border-top:1px solid rgba(232,209,154,.2);margin-top:6px;padding-top:10px;font:700 1.05rem var(--serif);color:var(--gold)}
@@ -303,11 +323,30 @@ html{scroll-padding-top:calc(var(--lh) + 24px)}
 .drf{margin-top:auto;padding:18px 22px calc(20px + env(safe-area-inset-bottom,0px));border-top:1px solid rgba(232,209,154,.2);color:var(--beige);font-size:.82rem;line-height:1.55}
 .drf b{display:block;color:var(--gold);font:600 .9rem var(--serif);margin-bottom:2px}
 .drf b:not(:first-child){margin-top:10px}
-.hrs{display:flex;flex-direction:column;gap:5px;margin-top:4px;font-size:.88rem;color:var(--beige)}
-.hrs div{display:flex;justify-content:space-between;gap:16px}
-.hrs .hoje{color:var(--ivory);font-weight:700}
-.drf .hrs{font-size:.82rem}
 }
+.hf-list{display:flex;flex-direction:column;gap:8px;max-height:316px;overflow-y:auto;padding:2px 4px 2px 0;overscroll-behavior:contain}
+.hf-row{display:flex;align-items:center;gap:12px;width:100%;text-align:left;padding:8px 14px 8px 8px;border-radius:16px;border:1px solid rgba(232,209,154,.2);background:rgba(247,240,223,.05);color:var(--beige);transition:.2s}
+.hf-row:hover{border-color:rgba(232,209,154,.5)}
+.hf-img{flex:none;width:54px;height:54px;border-radius:12px;overflow:hidden;background:#1b1010;display:block}
+.hf-img img{width:100%;height:100%;object-fit:cover;display:block}
+.hf-name{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+.hf-name b{color:var(--ivory);font-size:.95rem}
+.hf-name small{font-size:.74rem;opacity:.8;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hf-price{flex:none;font-size:.82rem;font-weight:600;color:var(--gold)}
+.hf-row.on{background:var(--ivory);border-color:var(--ivory)}
+.hf-row.on b,.hf-row.on small,.hf-row.on .hf-price{color:var(--wine)}
+.hf-row.on .hf-price::after{content:" ✓"}
+.hint{margin:6px 2px 0;font-size:.8rem;color:var(--gold)}
+.seo-h1{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+.seo-ns{padding:24px;color:var(--ivory)}.seo-ns a{color:var(--gold)}
+/* Horário de funcionamento (fora do @media: vale no desktop e no mobile) */
+.hrs{display:flex;flex-direction:column;margin-top:8px;border:1px solid rgba(232,209,154,.2);border-radius:16px;overflow:hidden;background:rgba(247,240,223,.04)}
+.hrs>div{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:11px 16px;font-size:.92rem;color:var(--beige)}
+.hrs>div+div{border-top:1px solid rgba(232,209,154,.12)}
+.hrs>div>span:last-child{white-space:nowrap;font-variant-numeric:tabular-nums}
+.hrs>div.hoje{background:rgba(232,209,154,.16);color:var(--ivory);font-weight:700;box-shadow:inset 4px 0 0 var(--gold)}
+.hj{font-style:normal;font-weight:700;font-size:.6rem;letter-spacing:.1em;text-transform:uppercase;background:var(--gold);color:var(--wine);border-radius:8px;padding:2px 8px;margin-left:10px;vertical-align:middle}
+.drf .hrs>div{padding:7px 12px;font-size:.82rem}
 /* Tipografia unificada na Jost, no mesmo estilo do menu (Destaques / Cardápio) */
 body{font-size:16px;letter-spacing:.03em}
 button,input,textarea{letter-spacing:inherit}
@@ -318,6 +357,8 @@ button,input,textarea{letter-spacing:inherit}
 </style>
 </head>
 <body>
+<h1 class="seo-h1">Bla Bla Lanchonete e Pizzaria em Santa Cecília, PB – cardápio de pizzas, lanches, tapiocas, crepes e petiscos</h1>
+<noscript><div class="seo-ns"><h2>Bla Bla – Lanchonete &amp; Pizzaria</h2><p>Pizzas, lanches, tapiocas, crepes, petiscos, saladas, sobremesas e bebidas. R. João S Santos, 170 – Santa Cecília, PB, 58463-000.</p><p>Para ver o cardápio, ative o JavaScript. Pedidos pelo <a href="https://wa.me/5581982241618">WhatsApp</a>.</p></div></noscript>
 <header class="hd"><div class="wrap top">
   <button class="hamb" id="hamb" aria-label="Abrir menu" aria-expanded="false" aria-controls="drawer"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
   <div class="hl"><button class="hb on" id="hhome">Destaques</button><button class="hb" id="hmenu">Cardápio</button></div>
@@ -351,14 +392,30 @@ var DIAS=["Domingo","Segunda-feira","Terça-feira","Quarta-feira","Quinta-feira"
 HORARIOS=[["15h","23h"],["18h","22h"],["18h","22h"],["15h","22h"],["15h","22h"],["14h","22h"],["18h","23h"]];
 function hfmt(d){return HORARIOS[d][0]+" às "+HORARIOS[d][1]}
 function HOJE(){return"Hoje: "+hfmt(new Date().getDay())}
-function HRS(){var t=new Date().getDay();return'<div class="hrs">'+[1,2,3,4,5,6,0].map(function(d){return'<div'+(d===t?' class="hoje"':"")+'><span>'+DIAS[d]+'</span><span>'+hfmt(d)+'</span></div>'}).join("")+"</div>"}
+function HRS(){var t=new Date().getDay();return'<div class="hrs">'+[1,2,3,4,5,6,0].map(function(d){return'<div'+(d===t?' class="hoje"':"")+'><span>'+DIAS[d]+(d===t?' <em class="hj">Hoje</em>':'')+'</span><span>'+hfmt(d)+'</span></div>'}).join("")+"</div>"}
 var MAPS="https://maps.app.goo.gl/KRSrtuYyjVo2s1V56"; // localização no Google Maps
 var PIN='<svg class="big pin" viewBox="0 0 120 120" width="112" height="112" aria-hidden="true"><defs><linearGradient id="pg1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F6E7B8"/><stop offset=".55" stop-color="#D2B06A"/><stop offset="1" stop-color="#A98440"/></linearGradient><radialGradient id="pg2" cx=".5" cy=".4" r=".7"><stop offset="0" stop-color="#9A2829"/><stop offset="1" stop-color="#5E1415"/></radialGradient></defs><ellipse cx="60" cy="105" rx="40" ry="10" fill="none" stroke="#E8D19A" stroke-opacity=".18"/><ellipse cx="60" cy="105" rx="27" ry="7" fill="none" stroke="#E8D19A" stroke-opacity=".38"/><ellipse cx="60" cy="105" rx="13" ry="3.8" fill="#000" fill-opacity=".5"/><g class="pinfx"><path d="M60 10C39.5 10 24 25.8 24 45.5C24 70 60 103 60 103C60 103 96 70 96 45.5C96 25.8 80.5 10 60 10Z" fill="url(#pg1)" stroke="#8C6A2B" stroke-width="1.2"/><path d="M34 36C37 25 46 18 57 15.5" fill="none" stroke="#FFF8E1" stroke-opacity=".6" stroke-width="3" stroke-linecap="round"/><circle cx="60" cy="45" r="21" fill="url(#pg2)" stroke="#F6E7B8" stroke-width="2"/><g transform="translate(50.5 35.5) scale(.8)" fill="none" stroke="#E8D19A" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2"/><path d="M7 2v20"/><path d="M21 15V2a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3Zm0 0v7"/></g></g></svg>';
 // FOTOS: quando tiver as fotos reais, informe aqui "Nome do item": "caminho-ou-url-da-foto.jpg"
 // (enquanto não houver foto, o item mostra uma imagem provisória)
-var IMGS={};
+var IMGS={
+  "Pizza Calabresa":"images/pizzas/calabresa.jpeg",
+  "Pizza Carne Seca":"images/pizzas/carne-seca.jpeg",
+  "Pizza Frango Catupiry":"images/pizzas/frango-catupiry.jpeg",
+  "Pizza Mussarela":"images/pizzas/mussarela.jpeg",
+  "Pizza Queijo Coalho":"images/pizzas/queijo-coalho.jpeg",
+  "Pizza Presunto":"images/pizzas/presunto.jpeg",
+  "Pizza Portuguesa":"images/pizzas/portuguesa.jpeg",
+  "Pizza Atum":"images/pizzas/atum.jpeg",
+  "Pizza 4 Queijos":"images/pizzas/4-queijos.jpeg",
+  "Pizza Salame":"images/pizzas/salame.jpeg",
+  "Pizza Camarão":"images/pizzas/camarao.jpeg",
+  "Pizza Bacon":"images/pizzas/bacon.jpeg",
+  "Pizza Doce Prestigio":"images/pizzas/doce-prestigio.jpeg",
+  "Pizza Doce Banana":"images/pizzas/doce-banana.jpeg",
+  "Pizza Doce Bombom":"images/pizzas/doce-bombom.jpeg",
+  "Pizza Doce Romeu e Julieta":"images/pizzas/doce-romeu-e-julieta.jpeg"
+}; // nome do item → caminho da foto
 // A taxa de entrega não entra no total: a atendente informa o valor pelo WhatsApp.
-var CUPONS={"BLABLA10":0.1}; // código: desconto (0.1 = 10%)
 // item: [nome, descrição, preço, tempo, emoji, preço antigo (promoção), tamanhos]
 // tipo (opcional, 8º campo): ex. "Cerveja" — aparece como etiqueta no card
 // tamanhos (opcional): [["Média",33,"8 fatias"],["Grande",38,"8 fatias"]] — o preço do item é o menor
@@ -516,7 +573,19 @@ var CATS=[
 ["Caipirinha de Morango","",14,"","🍹",0,0,"Caipirinha"],
 ["Caipirinha de Maracujá","",12,"","🍹",0,0,"Caipirinha"]]}
 ];
-var HERO=[["Especial da casa","Pizza\nCalabresa","Pizza Calabresa"],["Lanche da casa","X-Bacon\nDuplo","X-Bacon Duplo"],["Para fechar bem","Torta de Ninho\ncom Avelã","Torta de Ninho com Creme de Avelã"]];
+// Destaques do carrossel por dia da semana (0 = domingo … 6 = sábado).
+// Cada destaque: [rótulo, título (use \n para quebrar a linha), nome exato do item no cardápio]
+// Regra: todo dia aparece pelo menos uma pizza. Se o dia configurado não tiver nenhuma, o site adiciona uma sozinho.
+var HERO_DIA={
+ 0:[["Domingo de pizza","Pizza\n4 Queijos","Pizza 4 Queijos"],["Para dividir","Calabresa\nc/ Fritas","Calabresa c/ Fritas"],["Para fechar bem","Torta de Ninho\ncom Avelã","Torta de Ninho com Creme de Avelã"]],
+ 1:[["Especial da casa","Pizza\nCalabresa","Pizza Calabresa"],["Lanche da casa","X-Bacon\nDuplo","X-Bacon Duplo"],["Para refrescar","Suco de\nMaracujá","Suco de Maracujá"]],
+ 2:[["Sugestão do dia","Pizza Frango\nCatupiry","Pizza Frango Catupiry"],["Lanche da casa","Hamburguer\nCheddar","Hamburguer Cheddar"],["Sobremesa","Pudim","Pudim"]],
+ 3:[["Especial da casa","Pizza\nPortuguesa","Pizza Portuguesa"],["Tapioca da casa","Tapioca de\nCarne Seca","Tapioca Carne Seca c/ Queijo Coalho"],["Para refrescar","Suco de\nCaju","Suco de Caju"]],
+ 4:[["Sugestão do dia","Pizza\nCarne Seca","Pizza Carne Seca"],["Para beliscar","Batata Frita\nc/ Cheddar","Batata Frita c/ Queijo Cheddar"],["Para fechar bem","Torta de\nChocolate","Torta de Chocolate"]],
+ 5:[["Sexta de pizza","Pizza\nBacon","Pizza Bacon"],["Lanche da casa","X-Tudo","X-Tudo"],["Para fechar bem","Pizza Doce\nBombom","Pizza Doce Bombom"]],
+ 6:[["Sábado de pizza","Pizza\nCamarão","Pizza Camarão"],["Para dividir","Picanha\nc/ Fritas","Picanha c/ Fritas"],["Para fechar bem","Pizza Doce\nRomeu e Julieta","Pizza Doce Romeu e Julieta"]]
+};
+var HERO_PADRAO=[["Especial da casa","Pizza\nCalabresa","Pizza Calabresa"],["Lanche da casa","X-Bacon\nDuplo","X-Bacon Duplo"],["Para fechar bem","Torta de Ninho\ncom Avelã","Torta de Ninho com Creme de Avelã"]]; // usado se o dia não tiver destaques
 var RECS=["Coca Cola (Lata)","Guaraná (Lata)","Fanta (Lata)","Água s/ Gás"]; // sugestões em "Combine com uma bebida"
 var NOREC=["bebidas","sucos","alcool"]; // categorias que não mostram essa sugestão
 var ALL=[];CATS.forEach(function(c,ci){c.it.forEach(function(x){ALL.push({n:x[0],d:x[1],p:x[2],t:x[3],e:x[4],old:x[5],v:x[6],tag:x[7],img:IMGS[x[0]],c:ci,id:ALL.length})})});
@@ -525,7 +594,7 @@ function ph(e){return "data:image/svg+xml,"+encodeURIComponent('<svg xmlns="http
 function IMG(o,c){return '<img'+(c?' class="'+c+'"':'')+' src="'+(o.img||ph(o.e))+'" alt="'+o.n+'" loading="lazy">'}
 var IC={all:"✨",pizzas:"🍕",pizzasdoces:"🍫",lanches:"🍔",tapiocas:"🫓",crepes:"🥞",petiscos:"🍟",saladas:"🥗",doces:"🍰",sucos:"🍹",bebidas:"🥤",alcool:"🍺"};
 function sec(c,n){return '<div class="sec"><span class="si" aria-hidden="true">'+IC[c.id]+'</span><h2>'+c.nome+'</h2><small>'+n+(n>1?" itens":" item")+'</small></div>'}
-var cart=[],cat="all",view="home",cur=null,hpos=0,ord={mode:"entrega",name:"",phone:"",addr:"",ref:"",mesa:"",pay:"Pix",coupon:"",pct:0,cmsg:""};
+var cart=[],cat="all",view="home",cur=null,hpos=0,ord={mode:"entrega",name:"",phone:"",addr:"",ref:"",mesa:"",pay:"Pix"};
 // Dados do pedido salvos no navegador (localStorage), para o cliente não digitar de novo
 var LSK="blabla_pedido",LSF=["mode","name","phone","addr","ref","mesa","pay"];
 function lsSave(){try{var s={};LSF.forEach(function(k){s[k]=ord[k]});localStorage.setItem(LSK,JSON.stringify(s))}catch(e){}}
@@ -538,10 +607,20 @@ lsLoad();
 
 function card(o){return '<button class="card" data-id="'+o.id+'"><div class="ph">'+IMG(o)+'</div>'+(o.tag?'<span class="tg">'+o.tag+'</span>':'')+'<span class="nm">'+o.n+'</span><span class="st">'+(o.v?"A partir de":"&nbsp;")+'</span><span class="pr">'+R(o.p)+(o.old?"<s>"+R(o.old)+"</s>":"")+'</span><span class="pl" aria-hidden="true">+</span></button>'}
 function byName(n){return ALL.filter(function(o){return o.n===n})[0]}
+// Destaques de hoje: ignora itens que não existem e garante pelo menos uma pizza
+function heroDoDia(dia){
+ var hoje=new Date(),d=dia==null?hoje.getDay():dia,
+ isP=function(s){var o=byName(s[2]);return!!o&&(CATS[o.c].id==="pizzas"||CATS[o.c].id==="pizzasdoces")},
+ l=(HERO_DIA[d]||HERO_PADRAO).filter(function(s){return byName(s[2])});
+ if(!l.length)l=HERO_PADRAO.filter(function(s){return byName(s[2])});
+ if(!l.some(isP)){var pz=ALL.filter(function(o){return CATS[o.c].id==="pizzas"});
+  if(pz.length){var n=Math.floor((hoje-new Date(hoje.getFullYear(),0,0))/864e5),o=pz[n%pz.length];l.unshift(["Sugestão do dia",o.n.replace("Pizza ","Pizza\n"),o.n])}}
+ return l}
 function render(){
  var ps=document.querySelector(".pills"),psl=ps?ps.scrollLeft:0,t=$("q").value.trim().toLowerCase(),h="",l;
  if(view==="home"){
-  if(!t)h+='<div class="hw"><button class="ar l" data-ar="-1" aria-label="Anterior">‹</button><button class="ar r" data-ar="1" aria-label="Próximo">›</button><div class="hero" id="hero">'+HERO.map(function(s){var o=byName(s[2]);return '<div class="sl">'+IMG(o,"sli")+'<small>'+s[0]+'</small><h2>'+s[1]+'</h2><button class="cta" data-id="'+o.id+'">Pedir agora</button></div>'}).join("")+'</div></div><div class="dots" id="dots">'+HERO.map(function(){return "<i></i>"}).join("")+"</div>";
+  var HH=heroDoDia();
+  if(!t)h+='<div class="hw"><button class="ar l" data-ar="-1" aria-label="Anterior">‹</button><button class="ar r" data-ar="1" aria-label="Próximo">›</button><div class="hero" id="hero">'+HH.map(function(s){var o=byName(s[2]);return '<div class="sl">'+IMG(o,"sli")+'<small>'+s[0]+'</small><h2>'+s[1]+'</h2><button class="cta" data-id="'+o.id+'">Pedir agora</button></div>'}).join("")+'</div></div><div class="dots" id="dots">'+HH.map(function(){return "<i></i>"}).join("")+"</div>";
   var ac=t?"all":cat;h+='<div class="pills"><button class="pill'+(ac==="all"?" on":"")+'" data-k="all"><i>'+IC.all+'</i>Todos</button>'+CATS.map(function(c){return '<button class="pill'+(ac===c.id?" on":"")+'" data-k="'+c.id+'"><i>'+IC[c.id]+'</i>'+c.nome+"</button>"}).join("")+"</div>";
   l=ALL.filter(function(o){return(cat==="all"||t||CATS[o.c].id===cat)&&(!t||(o.n+" "+o.d+" "+(o.tag||"")).toLowerCase().indexOf(t)>-1)});
   var any=0;CATS.forEach(function(c,ci){var g=l.filter(function(o){return o.c===ci});if(g.length){any=1;h+=sec(c,g.length)+'<div class="grid">'+g.map(card).join("")+"</div>"}});if(!any)h+='<p class="empty">Nada encontrado. Tente outro nome.</p>';
@@ -568,18 +647,26 @@ function toast(m){var t=$("toast");t.textContent=m||"Adicionado ao pedido";t.cla
 function unit(o){return o.p+o.ex.reduce(function(s,e){return s+e[2]},0)}
 $("fab").onclick=function(){drawC()};
 
-function detail(id){cur={o:ALL[id],q:1,ex:[],obs:"",s:0,p:ALL[id].p};drawD()}
+// Pizza meio a meio: vale o preço do sabor mais caro entre as duas metades, no tamanho escolhido
+function HALF(o){return o.v&&(CATS[o.c].id==="pizzas"||CATS[o.c].id==="pizzasdoces")}
+function vp(o,l){var v=o.v.filter(function(x){return x[0]===l})[0];return v?v[1]:null}
+function pbase(o){return o.n.replace(/^Pizza (Doce )?/,"")}
+function pname(o,b,l){return b?"Pizza ½ "+pbase(o)+" + ½ "+pbase(b)+" ("+l+")":o.n+" ("+l+")"}
+function pprice(o,b,l){var p=vp(o,l),q=b?vp(b,l):null;return q!=null?Math.max(p,q):p}
+function recalc(){var l=cur.o.v[cur.s][0];cur.p=pprice(cur.o,cur.h!=null?ALL[cur.h]:null,l)}
+function detail(id){cur={o:ALL[id],q:1,ex:[],obs:"",s:0,p:ALL[id].p,hm:false,h:null};drawD()}
 function TW(h){return '<div class="tw"><button class="ar l off" data-tar="-1" aria-label="Anterior">‹</button><button class="ar r off" data-tar="1" aria-label="Próximo">›</button><div class="tiles">'+h+"</div></div>"}
 function tarr(t){var w=t.parentNode,l=w.querySelector(".ar.l"),r=w.querySelector(".ar.r"),m=t.scrollWidth-t.clientWidth;if(!l)return;l.classList.toggle("off",t.scrollLeft<4);r.classList.toggle("off",t.scrollLeft>m-4)}
 function tall(){document.querySelectorAll("#sheet .tiles").forEach(tarr)}
 $("sheet").addEventListener("scroll",function(e){if(e.target.classList&&e.target.classList.contains("tiles"))tarr(e.target)},true);
 $("sheet").addEventListener("input",function(e){var t=e.target;if(t.dataset&&t.dataset.f){ord[t.dataset.f]=t.value;lsSave()}if(t.id==="obs"){t.style.height="auto";t.style.height=Math.max(84,t.scrollHeight)+"px"}});
 window.addEventListener("resize",tall);
-function refD(){var o=cur.o,c=CATS[o.c],exs=cur.ex.map(function(i){return c.ex[i]}),a=exs.reduce(function(t,e){return t+e[2]},0);$("qn").textContent=cur.q;if(o.v)$("dp").textContent=R(cur.p);$("tb").textContent="Adicionar · "+R(unit({p:cur.p,ex:exs})*cur.q);if($("as"))$("as").textContent=a?"+ "+R(a):"Opcional"}
+function refD(){var o=cur.o,c=CATS[o.c],exs=cur.ex.map(function(i){return c.ex[i]}),a=exs.reduce(function(t,e){return t+e[2]},0);$("qn").textContent=cur.q;if(o.v)$("dp").textContent=R(cur.p);$("tb").textContent=(cur.hm&&cur.h==null)?"Escolha o segundo sabor":"Adicionar · "+R(unit({p:cur.p,ex:exs})*cur.q);document.querySelectorAll("#sheet .hf-price").forEach(function(e){var q=vp(ALL[+e.dataset.id],o.v[cur.s][0]);e.textContent=q==null?"":R(q)});document.querySelectorAll("#sheet .szs .szp").forEach(function(e,i){e.textContent=R(pprice(o,cur.h!=null?ALL[cur.h]:null,o.v[i][0]))});if($("as"))$("as").textContent=a?"+ "+R(a):"Opcional"}
 function drawD(){
  var o=cur.o,c=CATS[o.c],recs=RECS.map(byName).filter(function(x){return x&&x.id!==o.id});
  show('<button class="x" aria-label="Voltar">←</button><div class="dsc"><div class="dimg">'+IMG(o)+'</div><div class="dbody"><small class="dcat">'+c.nome+'</small><div class="drow"><h3>'+o.n+'</h3><span class="pr" id="dp" style="padding:0">'+R(o.p)+(o.old?"<s>"+R(o.old)+"</s>":"")+'</span></div><div class="dmeta">'+(o.t?"<span>⏱ "+o.t+"</span>":"")+"<span>"+IC[c.id]+" "+c.nome+"</span>"+(o.tag?"<span>"+o.tag+"</span>":"")+"</div><p class=\"ds\">"+o.d+"</p>"+
- (o.v?'<div class="lb">Tamanho</div><div class="szs">'+o.v.map(function(v,i){return '<button class="sz'+(i===cur.s?" on":"")+'" data-s="'+i+'"><b>'+v[0]+"</b>"+(v[2]?v[2]+" · ":"")+R(v[1])+"</button>"}).join("")+"</div>":"")+
+ (o.v?'<div class="lb">Tamanho</div><div class="szs">'+o.v.map(function(v,i){return '<button class="sz'+(i===cur.s?" on":"")+'" data-s="'+i+'"><b>'+v[0]+"</b>"+(v[2]?v[2]+" · ":"")+'<span class="szp">'+R(v[1])+"</span></button>"}).join("")+"</div>":"")+
+ (HALF(o)?'<div class="lb">Sabores</div><div class="szs"><button class="sz on" data-hm="0"><b>Inteira</b>1 sabor</button><button class="sz" data-hm="1"><b>Meio a meio</b>2 sabores</button></div><div id="hbox" hidden><div class="lb">Segundo sabor</div><div class="hf-list" id="hsel">'+ALL.filter(function(x){return x.c===o.c&&x.id!==o.id}).map(function(x){return '<button class="hf-row" data-h="'+x.id+'"><span class="hf-img">'+IMG(x)+'</span><span class="hf-name"><b>'+pbase(x)+"</b><small>"+(x.d||"")+'</small></span><span class="hf-price" data-id="'+x.id+'"></span></button>'}).join("")+'</div><p class="hint">Meio a meio: vale o preço do sabor mais caro.</p></div>':"")+
  (c.ex.length?'<div class="lb lr">Adicionais<span id="as">Opcional</span></div>'+TW(c.ex.map(function(e,i){return '<button class="ad" data-e="'+i+'">'+IMG({e:e[0],n:e[1]})+'<span class="pt">'+(e[2]?"+ "+R(e[2]):"Grátis")+'</span><i class="ck">✓</i><span class="n">'+e[1]+"</span></button>"}).join("")):"")+
  (NOREC.indexOf(c.id)<0&&recs.length?'<div class="lb">Combine com uma bebida</div>'+TW(recs.map(function(r){return '<button class="ad" data-r="'+r.id+'">'+IMG(r)+'<span class="pt">'+R(r.p)+'</span><i class="ck">✓</i><span class="n">'+r.n.replace("Refrigerante","Refri")+"</span></button>"}).join("")):"")+
  '<div class="lb">Observações</div><textarea class="obs" id="obs" rows="3" placeholder="Ex.: sem cebola, ponto da carne, retirar tomate...">'+cur.obs+'</textarea></div></div><div class="dft"><div class="qty"><button data-a="-" aria-label="Diminuir">−</button><b id="qn"></b><button data-a="+" aria-label="Aumentar">+</button></div><button class="btn" data-a="add" id="tb"></button></div>',"det");
@@ -588,13 +675,15 @@ function drawD(){
   var t=e.target.closest("button");if(!t)return;
   if(t.classList.contains("x")){hide();return}
   if(t.dataset.tar){var tl=t.parentNode.querySelector(".tiles");tl.scrollBy({left:t.dataset.tar*tl.clientWidth*.8,behavior:"smooth"});return}
-  if(t.dataset.s!==undefined){cur.s=+t.dataset.s;cur.p=o.v[cur.s][1];t.parentNode.querySelectorAll(".sz").forEach(function(b){b.classList.toggle("on",b===t)});refD();return}
+  if(t.dataset.s!==undefined){cur.s=+t.dataset.s;recalc();t.parentNode.querySelectorAll(".sz").forEach(function(b){b.classList.toggle("on",b===t)});refD();return}
+  if(t.dataset.h!==undefined){var hid=+t.dataset.h;cur.h=cur.h===hid?null:hid;document.querySelectorAll("#sheet .hf-row").forEach(function(b){b.classList.toggle("on",+b.dataset.h===cur.h)});recalc();refD();return}
+  if(t.dataset.hm!==undefined){cur.hm=t.dataset.hm==="1";if(!cur.hm){cur.h=null;document.querySelectorAll("#sheet .hf-row.on").forEach(function(b){b.classList.remove("on")})}$("hbox").hidden=!cur.hm;t.parentNode.querySelectorAll(".sz").forEach(function(b){b.classList.toggle("on",b===t)});recalc();refD();return}
   cur.obs=$("obs").value;
   if(t.dataset.e!==undefined){var i=+t.dataset.e,j=cur.ex.indexOf(i);j>-1?cur.ex.splice(j,1):cur.ex.push(i);t.classList.toggle("on",j<0);refD()}
   else if(t.dataset.r){var r=ALL[+t.dataset.r];cart.push({id:r.id,n:r.n,u:r.p,q:1,ex:[],obs:""});upd();toast();t.classList.add("on")}
   else if(t.dataset.a==="-"){if(cur.q>1)cur.q--;refD()}
   else if(t.dataset.a==="+"){cur.q++;refD()}
-  else if(t.dataset.a==="add"){var exs=cur.ex.map(function(k){return c.ex[k]});cart.push({id:o.id,n:o.n+(o.v?" ("+o.v[cur.s][0]+")":""),u:unit({p:cur.p,ex:exs}),q:cur.q,ex:exs.map(function(e){return e[1]}),obs:cur.obs.trim()});$("ov").classList.remove("show");upd();toast()}
+  else if(t.dataset.a==="add"){if(cur.hm&&cur.h==null){toast("Escolha o segundo sabor");return}var exs=cur.ex.map(function(k){return c.ex[k]}),b2=cur.h!=null?ALL[cur.h]:null,lb=o.v?o.v[cur.s][0]:"",it={id:o.id,n:o.v?pname(o,b2,lb):o.n,u:unit({p:cur.p,ex:exs}),q:cur.q,ex:exs.map(function(e){return e[1]}),obs:cur.obs.trim()};if(b2){it.h=b2.id;it.z=lb}cart.push(it);$("ov").classList.remove("show");upd();toast()}
  };
 }
 function sum(){return cart.reduce(function(s,i){return s+i.u*i.q},0)}
@@ -602,7 +691,10 @@ var CSK="blabla_carrinho";
 function cartSave(){try{if(cart.length)localStorage.setItem(CSK,JSON.stringify(cart));else localStorage.removeItem(CSK)}catch(e){}}
 // restaura o pedido não enviado; descarta itens que não existem mais e recalcula preços pelo cardápio atual
 function cartLoad(){try{var s=JSON.parse(localStorage.getItem(CSK)||"null");if(!Array.isArray(s))return;
- s.forEach(function(i){var o=ALL[i&&i.id];if(!o||typeof i.n!=="string"||i.n.indexOf(o.n)!==0)return;
+ s.forEach(function(i){var a=ALL[i&&i.id],b=i&&i.h!=null?ALL[i.h]:null;
+  if(b){if(!a||!HALF(a)||a.c!==b.c||a.id===b.id||typeof i.z!=="string"||vp(a,i.z)==null||vp(b,i.z)==null)return;var qq=Math.floor(+i.q);if(!(qq>0&&qq<100))return;
+   cart.push({id:a.id,n:pname(a,b,i.z),u:pprice(a,b,i.z),q:qq,ex:[],obs:typeof i.obs==="string"?i.obs:"",h:b.id,z:i.z});return}
+  var o=ALL[i&&i.id];if(!o||typeof i.n!=="string"||i.n.indexOf(o.n)!==0)return;
   var q=Math.floor(+i.q);if(!(q>0&&q<100))return;
   var p=o.p;if(o.v){var v=o.v.filter(function(x){return i.n===o.n+" ("+x[0]+")"})[0];if(!v)return;p=v[1]}else if(i.n!==o.n)return;
   var exn=Array.isArray(i.ex)?i.ex:[],tot=0,ok=true;
@@ -614,7 +706,7 @@ cartLoad();prevN=cart.reduce(function(s,i){return s+i.q},0);upd();
 var EMPTY='<svg viewBox="0 0 160 120" width="170" height="128" aria-hidden="true"><ellipse cx="80" cy="106" rx="46" ry="6" fill="#000" opacity=".3"/><circle cx="80" cy="56" r="40" fill="#F7F0DF"/><circle cx="80" cy="56" r="31" fill="none" stroke="#D8C6A0" stroke-width="2"/><circle cx="80" cy="56" r="22" fill="#efe3c3"/><g stroke="#E8D19A" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M17 24v12a7 7 0 0 0 14 0V24M24 24v10M24 43v38"/><path d="M137 24c-9 6-9 24-1 30v28"/></g></svg>';
 var TRASH='<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 12h10l1-12M9 7V4h6v3"/></svg>';
 function esc(x){return String(x).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/"/g,"&quot;")}
-function tots(){var sub=sum(),fee=0,dis=Math.round(sub*ord.pct*100)/100;return{sub:sub,fee:fee,dis:dis,tot:sub+fee-dis}}
+function tots(){var sub=sum();return{sub:sub,tot:sub}}
 function drawC(){
  if(!cart.length){
   var sg=ALL.filter(function(o){return o.old}).slice(0,4);
@@ -632,8 +724,7 @@ function drawC(){
  blk+
  '<div class="lb lr">Seus dados<span>Opcional</span></div><input class="obs" data-f="name" placeholder="Nome (opcional)" autocomplete="name" value="'+esc(ord.name)+'"><input class="obs" data-f="phone" type="tel" placeholder="Telefone / WhatsApp (opcional)" autocomplete="tel" value="'+esc(ord.phone)+'">'+
  '<div class="lb">Forma de pagamento</div><div class="pays">'+["Pix","Cartão","Dinheiro"].map(function(p){return '<button class="pay'+(ord.pay===p?" on":"")+'" data-pay="'+p+'">'+p+"</button>"}).join("")+"</div>"+
- '<div class="lb">Cupom de desconto</div><div class="cup"><input class="obs" data-f="coupon" placeholder="Digite seu cupom" autocapitalize="characters" value="'+esc(ord.coupon)+'"><button class="cbtn" data-a="cup">Aplicar</button></div>'+(ord.cmsg?'<p class="cmsg">'+ord.cmsg+"</p>":"")+
- '<div class="lb">Resumo do pedido</div><div class="sum"><div class="sr"><span>Subtotal</span><span>'+R(T.sub)+"</span></div>"+(m==="entrega"?'<div class="sr"><span>Taxa de entrega</span><span>A combinar</span></div>':"")+(T.dis?'<div class="sr"><span>Desconto</span><span>− '+R(T.dis)+"</span></div>":"")+'<div class="sr t"><span>'+(m==="entrega"?"Total (sem a entrega)":"Total")+'</span><span>'+R(T.tot)+"</span></div></div>"+
+ '<div class="lb">Resumo do pedido</div><div class="sum"><div class="sr"><span>Subtotal</span><span>'+R(T.sub)+"</span></div>"+(m==="entrega"?'<div class="sr"><span>Taxa de entrega</span><span>A combinar</span></div>':"")+'<div class="sr t"><span>'+(m==="entrega"?"Total (sem a entrega)":"Total")+'</span><span>'+R(T.tot)+"</span></div></div>"+
  '</div></div><div class="dft"><button class="btn" data-a="send">Enviar pedido · '+R(T.tot)+"</button></div>","det");
  var n=document.querySelector("#sheet .csc");if(n)n.scrollTop=st;
  $("sheet").onclick=function(e){
@@ -643,7 +734,6 @@ function drawC(){
   else if(t.dataset.pay){ord.pay=t.dataset.pay;lsSave();drawC()}
   else if(t.dataset.q!==undefined){var it=cart[+t.dataset.q];it.q=Math.max(1,it.q+(+t.dataset.d));upd();drawC()}
   else if(t.dataset.r!==undefined){cart.splice(+t.dataset.r,1);upd();drawC()}
-  else if(t.dataset.a==="cup"){var c=ord.coupon.trim().toUpperCase();if(CUPONS[c]){ord.pct=CUPONS[c];ord.cmsg="Cupom aplicado: "+Math.round(CUPONS[c]*100)+"% de desconto."}else{ord.pct=0;ord.cmsg=c?"Cupom inválido.":""}lsSave();drawC()}
   else if(t.dataset.a==="send"){
    lsSave();var T2=tots(),err="";
    if(m==="entrega"&&!ord.addr.trim())err="Informe o endereço de entrega.";
@@ -656,11 +746,10 @@ function drawC(){
    if(m==="entrega"){cli.push("📍 *Endereço:* "+one(ord.addr));if(ord.ref.trim())cli.push("🔎 *Referência:* "+one(ord.ref))}
    if(cli.length){L.push("");cli.forEach(function(x){L.push(x)})}
    L.push("",SEP,"🧾 *ITENS*",SEP,"");
-   cart.forEach(function(i){var o=ALL[i.id];L.push((o?o.e:"▪️")+" *"+i.q+"x* "+i.n);if(i.ex.length)L.push("      ➕ "+i.ex.join(", "));if(i.obs)L.push("      📝 _"+one(i.obs)+"_");L.push("      💵 "+R(i.u*i.q));L.push("")});
-   L.push(SEP,"Subtotal: "+R(T2.sub));
-   if(T2.dis)L.push("🏷️ Desconto: − "+R(T2.dis));
-   L.push("",m==="entrega"?"💰 *TOTAL DOS ITENS: "+R(T2.tot)+"* _(sem a entrega)_":"💰 *TOTAL: "+R(T2.tot)+"*","💳 *Pagamento:* "+ord.pay,"");
-   L.push(m==="entrega"?"🛵 Poderia me informar quanto ficará o total com a taxa de entrega? Obrigado! 🙏":"Fico no aguardo da confirmação. Obrigado! 🙏");
+   cart.forEach(function(i){var o=ALL[i.id];L.push((o?o.e:"▪️")+" *"+i.q+"x* "+i.n);if(i.ex.length)L.push("      ➕ "+i.ex.join(", "));if(i.obs)L.push("      📝 _"+one(i.obs)+"_");L.push("")});
+   L.push(SEP);
+   L.push("💳 *Pagamento:* "+ord.pay,"");
+   L.push(m==="entrega"?"🛵 Poderia me informar o valor total, com a taxa de entrega? Obrigado! 🙏":"Poderia me informar o valor total? Obrigado! 🙏");
    window.open("https://api.whatsapp.com/send?phone="+WHATS+"&text="+encodeURIComponent(L.join("\n")),"_blank");
    cart.length=0;upd();hide();toast("Pedido enviado pelo WhatsApp");
   }
@@ -697,6 +786,15 @@ $("dloc").onclick=function(){dopen(false);$("hloc").click()};
 document.addEventListener("keydown",function(e){if(e.key==="Escape"&&$("drawer").classList.contains("open"))dopen(false)});
 window.addEventListener("resize",function(){if(innerWidth>640&&$("drawer").classList.contains("open"))dopen(false)});
 render();hnav();
+
+// SEO: completa os dados estruturados (JSON-LD) com horários e cardápio, sempre iguais aos dados do site
+(function(){try{
+ var el=document.getElementById("ld"),d=JSON.parse(el.textContent),dn=["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"],hh=function(x){return String(parseInt(x,10)).padStart(2,"0")+":00"};
+ d.openingHoursSpecification=HORARIOS.map(function(x,i){return{"@type":"OpeningHoursSpecification",dayOfWeek:dn[i],opens:hh(x[0]),closes:hh(x[1])}});
+ d.hasMenu={"@type":"Menu",name:"Cardápio",inLanguage:"pt-BR",hasMenuSection:CATS.map(function(c){return{"@type":"MenuSection",name:c.nome,hasMenuItem:c.it.map(function(x){
+  var o={"@type":"MenuItem",name:x[0]};if(x[1])o.description=x[1];
+  o.offers=x[6]?x[6].map(function(v){return{"@type":"Offer",name:v[0],price:v[1].toFixed(2),priceCurrency:"BRL"}}):{"@type":"Offer",price:x[2].toFixed(2),priceCurrency:"BRL"};return o})}})};
+ el.textContent=JSON.stringify(d)}catch(e){}})();
 </script>
 </body>
 </html>
