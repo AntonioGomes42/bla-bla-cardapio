@@ -58,7 +58,7 @@ images/
   icon.svg              Ícone vetorial
   og-image.jpg          Imagem de compartilhamento (1200x630)
   pizzas/               Fotos dos itens, uma pasta por categoria
-    calabresa.jpeg
+    calabresa.jpg
 icons/
   favicon.ico           Favicon (16, 32 e 48 px)
   favicon-16.png, favicon-32.png, favicon-48.png
@@ -77,7 +77,7 @@ As pastas `images/` e `icons/` precisam ficar ao lado do `index.html` na publica
 - **Como ligar a foto ao item:** em `IMGS`, no `index.html`, usando o nome do item exatamente como está no cardápio:
   ```js
   var IMGS={
-    "Pizza Calabresa":"images/pizzas/calabresa.jpeg"
+    "Pizza Calabresa":"images/pizzas/calabresa.jpg"
   };
   ```
 
