@@ -17,6 +17,7 @@ Site de uma única página (`index.html`), sem framework, sem build e sem backen
 - 138 itens em 11 categorias: Pizzas, Pizzas Doces, Lanches, Tapiocas, Crepes, Petiscos, Saladas, Sobremesas, Sucos, Bebidas e Bebidas Alcoólicas.
 - Destaques na página inicial (carrossel) e atalhos por categoria.
 - Busca por nome, descrição ou tipo. Com texto na busca, ela procura em todo o cardápio, mesmo com uma categoria selecionada.
+- Aviso discreto de que as imagens são meramente ilustrativas: uma linha abaixo das categorias e outra na tela de cada item.
 - Pizzas com escolha de tamanho (Média, Grande e Família) dentro de um único card.
 - Pizzas **meio a meio**: o cliente escolhe um segundo sabor da mesma categoria (salgada com salgada, doce com doce). O valor é o do sabor mais caro no tamanho escolhido.
 - Bebidas alcoólicas com etiqueta do tipo (Cerveja, Vinho, Bebida destilada, Caipirinha, Caipivodka).
